@@ -27,6 +27,7 @@ import depotage from "@/assets/realisations/tuyauterie-depotage-a-distance.jpg";
 import events from "@/assets/realisations/tuyauterie-events.jpg";
 import manifold from "@/assets/realisations/tuyauterie-manifold.jpg";
 import trouHomme from "@/assets/realisations/tuyauterie-trou-d-homme.jpg";
+import { typographie, typographier } from "@/lib/typographie";
 
 export type ProjectPhoto = {
   image: StaticImageData;
@@ -47,7 +48,7 @@ export type ProjectGroup = {
   photos: ProjectPhoto[];
 };
 
-export const projectGroups: ProjectGroup[] = [
+export const projectGroups: ProjectGroup[] = typographier([
   {
     id: "installations-carburant",
     title: "Installations carburant pour le commerce général",
@@ -180,7 +181,7 @@ export const projectGroups: ProjectGroup[] = [
       },
     ],
   },
-];
+], ["image", "alt"]);
 
 /** Photos mises en avant sur la page d'accueil. */
 export const featuredProjectPhotos: ProjectPhoto[] = [
@@ -194,4 +195,4 @@ export function photosForExpertise(slug: string): ProjectPhoto[] {
   return projectGroups.filter((group) => group.expertise === slug).flatMap((group) => group.photos);
 }
 
-export const photoCredit = "Photographies : 4S, dossier de présentation de l'entreprise.";
+export const photoCredit = typographie("Photographies : 4S, dossier de présentation de l'entreprise.");

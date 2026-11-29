@@ -90,7 +90,9 @@ export function ExpertiseView({ slug }: { slug: string }) {
               alt={headPhoto.alt}
               caption={headPhoto.caption}
               kind="realisation"
-              sizes="(min-width: 1024px) 640px, 100vw"
+              sizes="(min-width: 1024px) 640px, (min-width: 640px) 560px, 100vw"
+              // Les photos du dossier sont petites : sur tablette, elles ne s'étirent pas sur toute la largeur.
+              className="max-w-[35rem] lg:max-w-none"
               imageClassName="aspect-[16/10]"
               eager
             />
@@ -105,11 +107,8 @@ export function ExpertiseView({ slug }: { slug: string }) {
             />
           ) : (
             <figure className="flex min-w-0 flex-col gap-2.5">
-              <StationSection highlight={expertise.number} />
-              <figcaption className="caption">
-                Coupe de principe, sans échelle — dessin d&apos;illustration
-                <span className="md:hidden"> · faites glisser le dessin pour le parcourir</span>
-              </figcaption>
+              <StationSection highlight={expertise.number} layout="column" />
+              <figcaption className="caption">Coupe de principe, sans échelle — dessin d&apos;illustration</figcaption>
             </figure>
           )}
         </div>
@@ -173,7 +172,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
         heading={
           <SectionHeading id="titre-infos" marker="C — Dossier" title="Les informations utiles pour étudier votre demande">
             <p className="mt-1.5 max-w-[22.5rem] text-slate">
-              Vous n&apos;avez pas tout ? Indiquez ce dont vous disposez : c&apos;est le point de départ de l&apos;étude.
+              Vous n&apos;avez pas tout&nbsp;? Indiquez ce dont vous disposez&nbsp;: c&apos;est le point de départ de l&apos;étude.
             </p>
           </SectionHeading>
         }
@@ -225,7 +224,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
       <RequestBand
         id="titre-etude"
         title={expertise.requestHeading}
-        text="Le formulaire s'ouvre avec ce métier déjà sélectionné : il reste à décrire votre besoin."
+        text="Le formulaire s'ouvre avec ce métier déjà sélectionné&nbsp;: il reste à décrire votre besoin."
         service={expertise.slug}
         serviceLabel={expertise.title}
       />

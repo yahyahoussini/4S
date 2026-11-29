@@ -60,6 +60,28 @@ Une page métier mène au formulaire avec sa prestation présélectionnée (`/co
   `src/content/realisations.ts` et l'ajouter à un groupe, avec sa légende et son texte alternatif.
 - **Un métier** : ajouter son entrée dans `src/content/expertises.ts`, puis créer
   `src/app/expertises/<slug>/page.tsx` sur le modèle des cinq pages existantes.
+- **Ponctuation** : dans `src/content/`, écrire les textes avec des espaces ordinaires. Le site rend
+  insécables celles qui précèdent « : ; ? ! » et celles des guillemets (`src/lib/typographie.ts`), pour
+  qu'un signe ne passe jamais seul à la ligne. Dans les pages et les composants, elles s'écrivent `&nbsp;`.
+
+## Mise en ligne
+
+1. Héberger le site sur un service qui exécute Node.js 20.9 ou plus récent : `npm run build`, puis `npm start`.
+2. Définir `SITE_URL` avec le domaine retenu **avant** le build : URL canoniques, `robots.txt` et plan du
+   site s'activent alors.
+3. Compléter `src/config/site.ts` : la fin de l'adresse des bureaux (`office.district`, marquée
+   « À COMPLÉTER ») et, s'il y a lieu, les autres numéros de téléphone (`phones`).
+4. Facultatif : renseigner `CONTACT_TO_EMAIL` et `SMTP_*` pour recevoir aussi les demandes par e-mail.
+
+À réunir côté 4S avant l'ouverture :
+
+- le nom de domaine et l'hébergement ;
+- l'adresse complète des bureaux et les numéros de téléphone à publier ;
+- l'accord des sociétés nommées sur le site (clients des attestations, sites des photos, références et
+  fournisseurs) ;
+- les photos d'origine en grande taille, une photo d'un auvent réalisé par 4S pour l'ouverture de
+  l'accueil, et le logo en format vectoriel ;
+- la relecture des textes des cinq métiers et des identifiants légaux affichés sur la page Entreprise.
 
 ## Visuels et droits
 

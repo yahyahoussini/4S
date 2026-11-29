@@ -9,6 +9,8 @@
  * Les travaux réalisés et leurs photos sont dans `realisations.ts`.
  */
 
+import { typographier } from "@/lib/typographie";
+
 export type ScopeItem = {
   title: string;
   text: string;
@@ -46,7 +48,7 @@ export type Expertise = {
   requestHeading: string;
 };
 
-export const expertises: Expertise[] = [
+export const expertises: Expertise[] = typographier([
   {
     slug: "stations-service-cles-en-main",
     number: "01",
@@ -243,7 +245,7 @@ export const expertises: Expertise[] = [
       },
       {
         title: "Les citernes et les ouvrages de chaudronnerie",
-        text: "Fabrication dans notre atelier de Nouaceur de citernes de diverses capacités, de passerelles et d'ouvrages chaudronnés.",
+        text: "Fabrication, dans notre atelier de Nouaceur, de citernes de diverses capacités et d'ouvrages de chaudronnerie.",
         example: "Une cuve aérienne livrée avec son échelle et sa passerelle d'accès.",
       },
     ],
@@ -318,7 +320,7 @@ export const expertises: Expertise[] = [
     ],
     requestHeading: "Demander une étude pour votre tuyauterie",
   },
-];
+], ["seo"]);
 
 export function getExpertise(slug: string): Expertise | undefined {
   return expertises.find((expertise) => expertise.slug === slug);
@@ -362,7 +364,7 @@ export const schedule: {
  * Prestations complémentaires aux cinq métiers, d'après la fiche d'identité
  * de l'entreprise. Elles sont proposées dans le formulaire de demande.
  */
-export const complementaryServices = [
+export const complementaryServices = typographier([
   {
     slug: "maintenance-des-equipements",
     title: "Maintenance des équipements de station-service",
@@ -383,7 +385,7 @@ export const complementaryServices = [
     title: "Travaux d'atelier",
     text: "Réparation de flexibles, fabrication mécanique et chaudronnerie dans notre atelier de Nouaceur.",
   },
-] as const;
+] as const);
 
 /** Prestations proposées dans le formulaire de demande d'étude. */
 export const requestServices: { slug: string; label: string; group: "Métiers" | "Prestations complémentaires" | "Autre" }[] = [

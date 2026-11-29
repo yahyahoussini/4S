@@ -7,6 +7,8 @@
  * les documents nominatifs n'ont pas été repris.
  */
 
+import { typographier } from "@/lib/typographie";
+
 /** Repères chiffrés affichés sur l'accueil et la page Entreprise. */
 export const keyFacts = [
   { label: "Création", value: "2013" },
@@ -15,7 +17,7 @@ export const keyFacts = [
   { label: "Âge moyen", value: "32 ans" },
 ] as const;
 
-export const presentation = {
+export const presentation = typographier({
   paragraphs: [
     "Créée en 2013 à l'initiative de M. Mohammed Houssini, son gérant, 4S réalise des travaux de génie civil, de chaudronnerie et de tuyauterie industrielle et pétrolière.",
     "L'entreprise installe, rénove, entretient et démantèle des installations de tuyauterie, construit des citernes de diverses capacités et fournit le matériel destiné aux hydrocarbures.",
@@ -23,10 +25,10 @@ export const presentation = {
   ],
   /** Citation du dossier de présentation. */
   motto: "Réaliser des prestations de qualité dans une recherche constante de la satisfaction du client.",
-} as const;
+} as const);
 
 /** Organisation, d'après l'organigramme de la société. Les fonctions, pas les personnes. */
-export const organisation = [
+export const organisation = typographier([
   {
     title: "Direction",
     roles: ["Gérant", "Assistance de direction", "Administration et comptabilité"],
@@ -48,7 +50,7 @@ export const organisation = [
     title: "Atelier et magasin",
     roles: ["Responsable d'atelier", "Soudeur et chauffeur", "Responsable du magasin et de la gestion du stock"],
   },
-] as const;
+] as const);
 
 /** Parc de véhicules. */
 export const fleet = [
@@ -59,7 +61,7 @@ export const fleet = [
 ] as const;
 
 /** Atelier de Nouaceur : trois ateliers et leur équipement. */
-export const workshops = [
+export const workshops = typographier([
   {
     name: "Réparation des flexibles",
     equipment: ["Banc d'essai", "Dénudeuse", "Sertisseuse", "Coupeuse électrique"],
@@ -72,13 +74,13 @@ export const workshops = [
     name: "Chaudronnerie",
     equipment: ["7 postes de soudage : argon, semi-automatique et baguette"],
   },
-] as const;
+] as const);
 
 /**
  * Matériel d'intervention sur station, avec l'organisme qui a délivré
  * l'attestation de conformité lorsque le dossier l'indique.
  */
-export const siteEquipment = [
+export const siteEquipment = typographier([
   { item: "Échafaudage", attestation: "Tecnitas" },
   { item: "2 échelles", attestation: null },
   { item: "4 groupes électrogènes", attestation: "Tecnitas" },
@@ -89,9 +91,9 @@ export const siteEquipment = [
   { item: "5 filières électriques", attestation: "Tecnitas" },
   { item: "2 compacteurs et 4 sauteuses", attestation: "Tecnitas" },
   { item: "8 caisses d'outillage d'entretien", attestation: null },
-] as const;
+] as const);
 
-export const hse = {
+export const hse = typographier({
   /** Date de la politique Hygiène, Sécurité et Environnement signée par le gérant. */
   policyDate: "18 février 2021",
   statement:
@@ -144,10 +146,10 @@ export const hse = {
     "Conduite de grue : formation de qualification du grutier.",
     "Formations de fabricants à la pose de tuyauteries carburant.",
   ],
-} as const;
+} as const);
 
 /** Références documentées par une attestation délivrée à 4S. */
-export const referenceLetters = [
+export const referenceLetters = typographier([
   {
     client: "Total Maroc",
     date: "24 novembre 2020",
@@ -157,9 +159,9 @@ export const referenceLetters = [
     client: "SDCC",
     clientFullName: "Société de Distribution de Carburants et Combustibles",
     date: "31 juillet 2017",
-    scope: "Travaux d'installations de tuyauterie et de génie civil pour diverses stations-service.",
+    scope: "Travaux d'installation de tuyauterie et de génie civil pour diverses stations-service.",
   },
-] as const;
+] as const);
 
 /** Clientèle pétrolière citée dans la fiche d'identité de l'entreprise. */
 export const oilClients = ["Total", "SDCC", "Winxo"] as const;

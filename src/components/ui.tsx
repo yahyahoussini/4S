@@ -103,6 +103,7 @@ export function Figure({
   sizes: string;
   className?: string;
   imageClassName?: string;
+  /** Image du haut de la page : chargée tout de suite et en priorité. */
   eager?: boolean;
 }) {
   return (
@@ -113,6 +114,7 @@ export function Figure({
         sizes={sizes}
         placeholder="blur"
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         className={`block w-full bg-stone object-cover ${imageClassName}`}
       />
       <figcaption className="flex flex-col gap-0.5">
@@ -128,8 +130,8 @@ export function Figure({
 /** Appel à la demande d'étude, en fin de page. */
 export function RequestBand({
   id,
-  title = "Une station à construire ou un lot à confier ?",
-  text = "Décrivez votre besoin en quelques lignes : ville du projet, prestation recherchée, état d'avancement.",
+  title = "Une station à construire ou un lot à confier\u00a0?",
+  text = "Décrivez votre besoin en quelques lignes\u00a0: ville du projet, prestation recherchée, état d'avancement.",
   service,
   serviceLabel,
 }: {
@@ -152,7 +154,9 @@ export function RequestBand({
           {serviceLabel ? (
             <p className="flex items-center gap-2.5 self-start border border-rule bg-surface px-3 py-2 font-mono text-[0.78125rem]">
               <span aria-hidden="true" className="h-2 w-2 bg-ink" />
-              Prestation présélectionnée : {serviceLabel}
+              <span>
+                Prestation présélectionnée&nbsp;: <Typo>{serviceLabel}</Typo>
+              </span>
             </p>
           ) : null}
         </div>

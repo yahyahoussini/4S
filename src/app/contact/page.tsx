@@ -165,7 +165,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
                   className="link-arrow self-start no-underline hover:underline"
                 >
                   <ExternalArrow size={17} />
-                  WhatsApp : {site.whatsapp.label}
+                  WhatsApp&nbsp;: {site.whatsapp.label}
                   <span className="sr-only">(nouvel onglet)</span>
                 </a>
               ) : null}
@@ -202,7 +202,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               <br />
               ICE {site.ice}
               <br />
-              Siège social : {site.address.street}, {site.address.city}
+              Siège social&nbsp;: {site.address.street}, {site.address.city}
             </p>
           </div>
         </aside>

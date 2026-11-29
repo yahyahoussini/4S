@@ -217,7 +217,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
             </h2>
             <p className="text-graphite">
               {opened
-                ? `Votre demande est rédigée dans une conversation avec 4S, au ${whatsapp.label}. Elle ne part que lorsque vous appuyez sur « Envoyer » dans WhatsApp.`
+                ? `Votre demande est rédigée dans une conversation avec 4S, au ${whatsapp.label}. Elle ne part que lorsque vous appuyez sur «\u00a0Envoyer\u00a0» dans WhatsApp.`
                 : `Votre navigateur a bloqué l'ouverture automatique. Le bouton ci-dessous ouvre WhatsApp sur une conversation avec 4S, au ${whatsapp.label}, votre demande déjà rédigée.`}
             </p>
           </div>
@@ -228,7 +228,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
             Ouvrir WhatsApp — <strong>{opened ? "fait" : "à faire"}</strong>
           </Step>
           <Step number={2} done={false}>
-            Appuyer sur « Envoyer » dans WhatsApp — <strong>à faire</strong>
+            Appuyer sur «&nbsp;Envoyer&nbsp;» dans WhatsApp — <strong>à faire</strong>
           </Step>
         </ol>
 
@@ -256,7 +256,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
         </div>
 
         <p className="border-t border-rule pt-4 text-[0.84375rem] text-slate">
-          Ce site n&apos;a rien envoyé lui-même : l&apos;envoi se fait depuis votre WhatsApp. Sans WhatsApp sur cet appareil, copiez
+          Ce site n&apos;a rien envoyé lui-même&nbsp;: l&apos;envoi se fait depuis votre WhatsApp. Sans WhatsApp sur cet appareil, copiez
           votre demande pour la transmettre autrement.
         </p>
       </div>
@@ -278,7 +278,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
             <p className="text-graphite">
               {copied.automatic
                 ? "Elle n'a pas encore été transmise à 4S. Ouvrez LinkedIn et collez-la dans un message pour l'envoyer."
-                : "Votre navigateur a refusé la copie automatique. Le texte ci-dessous est sélectionné : copiez-le, puis ouvrez LinkedIn pour l'envoyer à 4S."}
+                : "Votre navigateur a refusé la copie automatique. Le texte ci-dessous est sélectionné\u00a0: copiez-le, puis ouvrez LinkedIn pour l'envoyer à 4S."}
             </p>
           </div>
         </div>
@@ -289,7 +289,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
           </Step>
           <Step number={2} done={linkedinOpened}>
             Ouvrir LinkedIn —{" "}
-            <strong>{linkedinOpened ? "ouvert dans un nouvel onglet ; il reste à coller et à envoyer" : "à faire"}</strong>
+            <strong>{linkedinOpened ? "ouvert dans un nouvel onglet\u00a0; il reste à coller et à envoyer" : "à faire"}</strong>
           </Step>
         </ol>
 
@@ -318,7 +318,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
 
         {email ? (
           <p className="text-[0.9375rem] text-slate">
-            Vous préférez l&apos;e-mail ?{" "}
+            Vous préférez l&apos;e-mail&nbsp;?{" "}
             <a href={studyRequestMailto(email, copied.request)} className="prose-link text-ink">
               Ouvrir ma messagerie avec la demande déjà rédigée
             </a>
@@ -327,7 +327,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
         ) : null}
 
         <p className="border-t border-rule pt-4 text-[0.84375rem] text-slate">
-          Ce site n&apos;a rien envoyé : la transmission se fait depuis votre compte LinkedIn ou votre messagerie.
+          Ce site n&apos;a rien envoyé&nbsp;: la transmission se fait depuis votre compte LinkedIn ou votre messagerie.
         </p>
       </div>
     );
@@ -400,7 +400,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
               Votre demande n&apos;a pas été envoyée
             </h3>
             <p className="text-graphite">
-              {failureText[failure]} Vos informations restent dans le formulaire : rien n&apos;est perdu. Vous pouvez la renvoyer, ou
+              {failureText[failure]} Vos informations restent dans le formulaire&nbsp;: rien n&apos;est perdu. Vous pouvez la renvoyer, ou
               la transmettre par un autre moyen ci-dessous.
             </p>
           </div>
@@ -414,7 +414,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
           </span>
           <p className="text-[0.96875rem] leading-normal">
             <strong className="font-bold">Votre demande part par WhatsApp.</strong> En validant, WhatsApp s&apos;ouvre avec votre message
-            déjà rédigé pour 4S : il vous reste à l&apos;envoyer.
+            déjà rédigé pour 4S&nbsp;: il vous reste à l&apos;envoyer.
           </p>
         </div>
       ) : primary === "copy" ? (
@@ -656,7 +656,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
             </button>
             <p className="flex items-center gap-2.5 text-[0.90625rem] text-slate">
               <span className="axis h-6 w-6 text-ink">2</span>
-              Ensuite : « Ouvrir LinkedIn » pour la transmettre
+              Ensuite&nbsp;: «&nbsp;Ouvrir LinkedIn&nbsp;» pour la transmettre
             </p>
           </>
         ) : (
@@ -683,10 +683,10 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
 
       <p className="border-t border-rule pt-4 text-[0.84375rem] text-slate">
         {primary === "whatsapp"
-          ? "Ce site ne transmet rien par lui-même : votre demande est envoyée depuis votre WhatsApp, quand vous appuyez sur « Envoyer »."
+          ? "Ce site ne transmet rien par lui-même\u00a0: votre demande est envoyée depuis votre WhatsApp, quand vous appuyez sur «\u00a0Envoyer\u00a0»."
           : primary === "email"
             ? "Votre demande est transmise à 4S par e-mail. L'envoi n'est confirmé à l'écran qu'une fois accepté par notre messagerie."
-            : "Ce formulaire ne transmet aucune donnée : votre demande reste sur votre appareil jusqu'à ce que vous l'envoyiez vous-même."}
+            : "Ce formulaire ne transmet aucune donnée\u00a0: votre demande reste sur votre appareil jusqu'à ce que vous l'envoyiez vous-même."}
         {primary === "whatsapp" && emailAvailable
           ? " L'envoi par e-mail, lui, n'est confirmé à l'écran qu'une fois accepté par notre messagerie."
           : ""}

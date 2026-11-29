@@ -27,7 +27,7 @@ export default function ProjectsPage() {
           id="titre-realisations-page"
           marker="Réalisations"
           title="Travaux réalisés"
-          lead="Installations carburant, tuyauterie de stations-service, levage de cuves et génie civil : des travaux menés par les équipes de 4S."
+          lead="Installations carburant, tuyauterie de stations-service, levage de cuves et génie civil&nbsp;: des travaux menés par les équipes de 4S."
         />
         <nav aria-label="Sur cette page">
           <ul className="flex flex-wrap gap-x-2.5 gap-y-2.5">
@@ -72,13 +72,16 @@ export default function ProjectsPage() {
                 </div>
                 {expertise ? (
                   <Link href={routes.expertise(expertise.slug)} className="link-arrow">
-                    Métier : {expertise.title}
+                    Métier&nbsp;: {expertise.title}
                     <ArrowRight />
                   </Link>
                 ) : null}
               </div>
-              {/* Les photos du dossier sont de petite définition : la grille ne les agrandit pas au-delà de leur taille. */}
-              <ul className="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+              {/*
+                Les photos du dossier sont de petite définition : la grille ne les agrandit pas au-delà de leur taille.
+                Le remplissage dense évite qu'une photo large laisse une case vide avant elle.
+              */}
+              <ul className="grid grid-flow-row-dense grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
                 {group.photos.map((photo) => (
                   <li key={photo.image.src} className={photo.wide ? "col-span-2" : ""}>
                     <Figure

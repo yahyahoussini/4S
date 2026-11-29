@@ -36,7 +36,7 @@ export function SiteFooter() {
               {whatsappUrl && site.whatsapp ? (
                 <li>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={footerLink}>
-                    WhatsApp : {site.whatsapp.label}
+                    WhatsApp&nbsp;: {site.whatsapp.label}
                     <ExternalArrow size={14} />
                     <span className="sr-only">(nouvel onglet)</span>
                   </a>
@@ -123,7 +123,7 @@ export function SiteFooter() {
           <p>
             {site.legalName} · {site.legalForm} · RC {site.registration.registryCity} n° {site.registration.rc} · ICE {site.ice}
           </p>
-          <p>Vue d&apos;auvent en image de synthèse ; photos de chantier : 4S.</p>
+          <p>Vue d&apos;auvent en image de synthèse&nbsp;; photos de chantier&nbsp;: 4S.</p>
         </div>
       </div>
     </footer>

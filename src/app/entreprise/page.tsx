@@ -159,7 +159,7 @@ export default function CompanyPage() {
                 </p>
               ))}
               <blockquote className="mt-2 border-t border-rule pt-5">
-                <p className="text-[1.375rem] font-bold leading-snug tracking-[-0.01em]">« {presentation.motto} »</p>
+                <p className="text-[1.375rem] font-bold leading-snug tracking-[-0.01em]">« {presentation.motto}&nbsp;»</p>
                 <footer className="marker mt-3">La ligne de conduite de 4S</footer>
               </blockquote>
             </div>
@@ -232,15 +232,16 @@ export default function CompanyPage() {
           heading={
             <SectionHeading id="titre-moyens" marker="C — Moyens" title="Véhicules, atelier et matériel de chantier">
               <p className="mt-1.5 max-w-[22.5rem] text-slate">
-                Le parc de véhicules permet d&apos;intervenir sur tout le territoire ; l&apos;atelier de Nouaceur prépare et répare.
+                Le parc de véhicules permet d&apos;intervenir sur tout le territoire&nbsp;; l&apos;atelier de Nouaceur prépare et répare.
               </p>
             </SectionHeading>
           }
         >
           <div className="border-b border-rule">
             <Disclosure title="Parc de véhicules" summary={`${fleetTotal} véhicules, dont un camion-grue à flèche télescopique`}>
-              <div role="region" aria-label="Parc de véhicules, tableau défilant" tabIndex={0} className="overflow-x-auto">
-                <table className="w-full min-w-[26rem] border-collapse text-left text-[0.96875rem]">
+              {/* Sans largeur minimale : le tableau tient dans un écran de téléphone, les intitulés passent à la ligne. */}
+              <div>
+                <table className="w-full border-collapse text-left text-[0.96875rem]">
                   <caption className="sr-only">Parc de véhicules de 4S</caption>
                   <thead>
                     <tr className="border-b border-rule">
@@ -262,7 +263,7 @@ export default function CompanyPage() {
                         <th scope="row" className="py-3 pr-4 font-semibold">
                           {row.vehicle}
                         </th>
-                        <td className="py-3">{row.capacity}</td>
+                        <td className="whitespace-nowrap py-3">{row.capacity}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -286,15 +287,15 @@ export default function CompanyPage() {
             </Disclosure>
 
             <Disclosure title="Matériel d'intervention sur station" summary="Outillage contrôlé, avec attestations de conformité">
-              <div role="region" aria-label="Matériel d'intervention, tableau défilant" tabIndex={0} className="overflow-x-auto">
-                <table className="w-full min-w-[30rem] border-collapse text-left text-[0.96875rem]">
+              <div>
+                <table className="w-full border-collapse text-left text-[0.96875rem]">
                   <caption className="sr-only">Matériel d&apos;intervention et organisme ayant délivré l&apos;attestation de conformité</caption>
                   <thead>
                     <tr className="border-b border-rule">
                       <th scope="col" className="marker py-2.5 pr-4 font-medium">
                         Matériel
                       </th>
-                      <th scope="col" className="marker py-2.5 font-medium">
+                      <th scope="col" className="marker w-[38%] py-2.5 font-medium sm:w-[34%]">
                         Attestation de conformité
                       </th>
                     </tr>
@@ -327,7 +328,7 @@ export default function CompanyPage() {
               </h2>
               <p className="mt-3 flex flex-col gap-1">
                 <span className="marker">Objectif</span>
-                <span className="text-[1.875rem] font-extrabold leading-[1.1] tracking-[-0.02em]">« {hse.objective} »</span>
+                <span className="text-[1.875rem] font-extrabold leading-[1.1] tracking-[-0.02em]">« {hse.objective}&nbsp;»</span>
               </p>
             </div>
             <div className="flex flex-col gap-6">
@@ -388,7 +389,7 @@ export default function CompanyPage() {
           heading={
             <SectionHeading id="titre-references-entreprise" marker="E — Références" title="Ils ont confié des travaux à 4S">
               <p className="mt-1.5 max-w-[22.5rem] text-slate">
-                Une clientèle de compagnies pétrolières : {oilClients.join(", ")}.
+                Une clientèle de compagnies pétrolières&nbsp;: {oilClients.join(", ")}.
               </p>
               <Link href={routes.projects} className="link-arrow mt-1 self-start">
                 Voir les réalisations

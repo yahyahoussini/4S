@@ -34,6 +34,8 @@ function Hero() {
       {/*
         Sur ordinateur, l'image garde ses proportions, calée en bas sur toute la largeur : l'auvent occupe
         toujours la moitié droite et le titre garde la moitié gauche. Le ciel de l'image est prolongé au-dessus.
+        Sur téléphone et tablette, le cadrage suit la largeur de l'écran pour montrer l'auvent entier, de la
+        toiture au pied des distributeurs, sans dépasser les deux tiers de la hauteur de l'écran.
       */}
       <div className="relative overflow-hidden bg-[#ced2d3] lg:absolute lg:inset-0 lg:-z-10">
         <picture className="block">
@@ -41,8 +43,10 @@ function Hero() {
           <img
             {...tall.props}
             alt={heroAlt}
+            // Image principale de la page : chargée tout de suite, en priorité (une seule des deux sources est téléchargée).
+            loading="eager"
             fetchPriority="high"
-            className="block h-[18.5rem] w-full object-cover object-[center_35%] sm:h-[24rem] lg:absolute lg:bottom-0 lg:left-0 lg:h-auto"
+            className="block aspect-[4/3] max-h-[62svh] w-full object-cover object-[center_35%] sm:aspect-[3/2] sm:object-[center_17%] lg:absolute lg:bottom-0 lg:left-0 lg:aspect-auto lg:h-auto lg:max-h-none"
           />
         </picture>
         <div
@@ -57,7 +61,8 @@ function Hero() {
       <div className="container-site py-8 lg:flex lg:grow lg:items-center lg:pb-20 lg:pt-10">
         <div className="flex max-w-[34rem] flex-col gap-5 lg:max-w-[min(34rem,42vw)] lg:gap-6">
           <p className="marker marker-point">Casablanca · Maroc</p>
-          <h1 id="titre-accueil" className="h-display lg:text-[clamp(2.5rem,0.6rem+3.2vw,3.375rem)]">
+          {/* Sous 360 px de large, un corps un peu plus petit garde « aménagement de » sur une même ligne. */}
+          <h1 id="titre-accueil" className="h-display max-[359px]:text-[1.875rem] lg:text-[clamp(2.5rem,0.6rem+3.2vw,3.375rem)]">
             <Typo>Construction et aménagement de stations-service au Maroc</Typo>
           </h1>
           <p className="lead max-w-[30rem]">
@@ -128,7 +133,7 @@ export default function HomePage() {
               axis="A"
               marker="Projet complet"
               title="Je prépare un projet de station-service"
-              text="Terrain identifié ou projet à cadrer : 4S étudie, construit et aménage la station complète."
+              text="Terrain identifié ou projet à cadrer&nbsp;: 4S étudie, construit et aménage la station complète."
               action="Voir l'offre clés en main"
               href={routes.expertise(turnkeyExpertise.slug)}
               className="lg:pr-12"
@@ -137,7 +142,7 @@ export default function HomePage() {
               axis="B"
               marker="Lot technique"
               title="Je cherche une entreprise pour un lot technique"
-              text="Études, génie civil, charpente métallique ou tuyauterie : 4S intervient sur le lot dont vous avez besoin."
+              text="Études, génie civil, charpente métallique ou tuyauterie&nbsp;: 4S intervient sur le lot dont vous avez besoin."
               action="Voir les métiers"
               href={routes.expertises}
               className="lg:pl-12"
@@ -195,17 +200,17 @@ export default function HomePage() {
               <ArrowRight />
             </Link>
           </div>
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProjectPhotos.map((photo, index) => (
+          {/* Trois colonnes dès la tablette : les photos du dossier sont petites et ne s'étirent pas en pleine largeur. */}
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
+            {featuredProjectPhotos.map((photo) => (
               <Figure
                 key={photo.caption}
                 image={photo.image}
                 alt={photo.alt}
                 caption={photo.caption}
                 kind="realisation"
-                sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                 imageClassName="aspect-[3/2]"
-                className={index === 2 ? "sm:col-span-2 lg:col-span-1" : ""}
               />
             ))}
           </div>

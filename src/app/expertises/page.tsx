@@ -31,11 +31,8 @@ export default function ExpertisesPage() {
 
       <section aria-label="Où intervient chaque métier" className="container-site pb-14 lg:pb-[4.5rem]">
         <figure className="flex flex-col gap-3 border-t border-rule pt-6">
-          <StationSection />
-          <figcaption className="caption">
-            Coupe de principe, sans échelle — où intervient chaque métier
-            <span className="md:hidden"> · faites glisser le dessin pour le parcourir</span>
-          </figcaption>
+          <StationSection layout="page" />
+          <figcaption className="caption">Coupe de principe, sans échelle — où intervient chaque métier</figcaption>
         </figure>
       </section>
 
@@ -78,7 +75,7 @@ export default function ExpertisesPage() {
               Prestations complémentaires
             </h2>
             <p className="mt-1.5 max-w-[23rem] text-slate">
-              Elles prolongent les travaux : entretien des équipements, matériel de distribution, levage des cuves et travaux
+              Elles prolongent les travaux&nbsp;: entretien des équipements, matériel de distribution, levage des cuves et travaux
               d&apos;atelier.
             </p>
           </div>
@@ -92,7 +89,7 @@ export default function ExpertisesPage() {
                 <Link href={routes.studyRequest(service.slug)} className="link-arrow mt-auto self-start text-[0.9375rem]">
                   Demander une étude
                   <ArrowRight size={17} />
-                  <span className="sr-only"> : {service.title}</span>
+                  <span className="sr-only">&nbsp;: {service.title}</span>
                 </Link>
               </li>
             ))}
@@ -102,8 +99,8 @@ export default function ExpertisesPage() {
 
       <RequestBand
         id="titre-demande-expertises"
-        title="Un lot précis ou la station entière ?"
-        text="Indiquez la prestation recherchée dans votre demande : elle sera étudiée par le métier concerné."
+        title="Un lot précis ou la station entière&nbsp;?"
+        text="Indiquez la prestation recherchée dans votre demande&nbsp;: elle sera étudiée par le métier concerné."
       />
 
       <JsonLd
