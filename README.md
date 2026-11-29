@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Le site est alors sur http://localhost:3000. Pour la version de production :
+Le site est alors sur http://localhost:3000 (Node.js 22 ou 24). Pour la version de production :
 
 ```bash
 npm run build
@@ -36,8 +36,9 @@ Contrôles : `npm run lint` et `npm run typecheck`.
 | Présentation, moyens, HSE, références | `src/content/company.ts` |
 | Photos et légendes des réalisations | `src/content/realisations.ts` |
 
-Les variables d'environnement sont décrites dans `.env.example`. `SITE_URL` est lue au moment du build :
-tant qu'elle est absente, les pages n'annoncent pas d'URL canonique et `/sitemap.xml` répond 404.
+Les variables d'environnement sont décrites dans `.env.example`. Elles sont lues au moment du build :
+après un changement, il faut reconstruire le site (sur Vercel : redéployer). Tant que `SITE_URL` est
+absente, les pages n'annoncent pas d'URL canonique et `/sitemap.xml` répond 404.
 Les liens internes sont toujours relatifs.
 
 ## Demande d'étude
@@ -53,6 +54,8 @@ Le formulaire de `/contact` valide la saisie, puis :
    `site.whatsapp` vaut `null` et qu'aucune messagerie n'est configurée.
 
 Une page métier mène au formulaire avec sa prestation présélectionnée (`/contact?prestation=<slug>`).
+Toutes les pages sont statiques, y compris `/contact` : la présélection est lue dans le navigateur.
+Seul l'envoi par e-mail, s'il est configuré, exécute du code sur le serveur.
 
 ## Ajouter du contenu
 
@@ -64,12 +67,26 @@ Une page métier mène au formulaire avec sa prestation présélectionnée (`/co
   insécables celles qui précèdent « : ; ? ! » et celles des guillemets (`src/lib/typographie.ts`), pour
   qu'un signe ne passe jamais seul à la ligne. Dans les pages et les composants, elles s'écrivent `&nbsp;`.
 
-## Mise en ligne
+## Mise en ligne sur Vercel
 
-1. Héberger le site sur un service qui exécute Node.js 20.9 ou plus récent : `npm run build`, puis `npm start`.
-2. Définir `SITE_URL` avec le domaine retenu **avant** le build : URL canoniques, `robots.txt` et plan du
-   site s'activent alors.
-3. Facultatif : renseigner `CONTACT_TO_EMAIL` et `SMTP_*` pour recevoir aussi les demandes par e-mail.
+Le dépôt est prêt pour Vercel : aucune commande ni réglage de build à modifier.
+
+1. Sur vercel.com : **Add New → Project**, puis importer le dépôt GitHub. Vercel reconnaît Next.js.
+2. Avant le premier déploiement, ou plus tard dans **Settings → Environment Variables** (environnement
+   Production) : ajouter `SITE_URL` avec l'adresse définitive, par exemple `https://www.exemple.ma`.
+   Facultatif : `CONTACT_TO_EMAIL` et `SMTP_*` pour recevoir aussi les demandes par e-mail.
+3. Brancher le nom de domaine dans **Settings → Domains**, puis redéployer : les variables sont lues au build.
+
+Ce que le dépôt règle déjà :
+
+- `vercel.json` exécute les fonctions à Paris (`cdg1`), la région la plus proche du Maroc ;
+- `package.json` (`engines`) retient Node.js 24, version avec laquelle le site a été vérifié, comme Node.js 22 ;
+- toutes les pages sont statiques et servies par le réseau de diffusion de Vercel.
+
+Le plan Hobby de Vercel est réservé à un usage personnel ou non commercial : pour le site d'une
+entreprise, prévoir le plan Pro.
+
+Sur un autre hébergeur, il faut Node.js 22 ou 24 : `npm run build`, puis `npm start`.
 
 À réunir côté 4S avant l'ouverture :
 

@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useActionState, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 import { sendStudyRequest, type SendState } from "@/app/contact/actions";
 import { ArrowRight, CheckIcon, CopyIcon, ExternalArrow } from "@/components/icons";
 import {
   emptyStudyRequest,
   formatStudyRequest,
+  isRequestService,
   serviceLabel,
   studyRequestFields,
   studyRequestMailto,
@@ -27,8 +28,6 @@ type Props = {
   /** Vrai si le serveur peut remettre la demande à la messagerie de 4S. */
   emailDelivery: boolean;
   services: Service[];
-  /** Prestation présélectionnée depuis une page métier, ou chaîne vide. */
-  initialService: string;
   linkedinUrl: string;
   email: string | null;
 };
@@ -60,11 +59,29 @@ function Step({ number, done, children }: { number: number; done: boolean; child
   );
 }
 
-export function StudyRequestForm({ whatsapp, emailDelivery, services, initialService, linkedinUrl, email }: Props) {
+/**
+ * Prestation demandée par l'adresse de la page (`/contact?prestation=…`), posée par les pages métier.
+ * Elle est lue dans le navigateur, pas sur le serveur : la page Contact reste entièrement statique.
+ */
+function readRequestedService(): string {
+  const requested = new URLSearchParams(window.location.search).get("prestation") ?? "";
+  return isRequestService(requested) ? requested : "";
+}
+
+const noRequestedService = () => "";
+
+/** Sans rechargement, l'adresse ne change que par les boutons Précédent et Suivant du navigateur. */
+function subscribeToHistory(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
+export function StudyRequestForm({ whatsapp, emailDelivery, services, linkedinUrl, email }: Props) {
   const uid = useId();
   const fieldId = (field: StudyRequestField) => `${uid}-${field}`;
 
-  const [values, setValues] = useState<StudyRequestInput>({ ...emptyStudyRequest, prestation: initialService });
+  const requestedService = useSyncExternalStore(subscribeToHistory, readRequestedService, noRequestedService);
+  const [values, setValues] = useState<StudyRequestInput>({ ...emptyStudyRequest });
   const [clientErrors, setClientErrors] = useState<StudyRequestErrors>({});
   const [localView, setLocalView] = useState<Exclude<View, "sent">>("form");
   const [copied, setCopied] = useState<{ request: StudyRequest; automatic: boolean } | null>(null);
@@ -77,6 +94,10 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
 
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const preparedText = useRef<HTMLPreElement>(null);
+
+  // Tant que la personne n'a pas choisi elle-même, la prestation est celle de la page métier d'où elle vient.
+  const prestation = serviceTouched ? values.prestation : requestedService;
+  const preselected = Boolean(requestedService) && !serviceTouched;
 
   // Réponse du serveur encore à l'écran : erreurs de saisie, envoi accepté ou échec.
   const response = state === dismissed ? initialState : state;
@@ -120,7 +141,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
   };
 
   const validateForm = (): StudyRequest | null => {
-    const result = validateStudyRequest(values);
+    const result = validateStudyRequest({ ...values, prestation });
     if (response.status === "invalid") setDismissed(state);
     if (!result.ok) {
       setClientErrors(result.errors);
@@ -376,6 +397,8 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
             className="link-arrow"
             onClick={() => {
               setValues({ ...emptyStudyRequest });
+              // Une nouvelle demande repart d'un formulaire vide, sans la présélection de la page d'origine.
+              setServiceTouched(true);
               setDismissed(state);
               setLocalView("form");
             }}
@@ -570,11 +593,11 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
             id={fieldId("prestation")}
             name="prestation"
             className="field-input"
-            value={values.prestation}
+            value={prestation}
             onChange={update("prestation")}
             aria-required="true"
             aria-invalid={errors.prestation ? true : undefined}
-            aria-describedby={describedBy("prestation", initialService && !serviceTouched ? `${fieldId("prestation")}-aide` : undefined)}
+            aria-describedby={describedBy("prestation", preselected ? `${fieldId("prestation")}-aide` : undefined)}
           >
             <option value="">Choisir une prestation</option>
             {groups.map((group) => (
@@ -593,7 +616,7 @@ export function StudyRequestForm({ whatsapp, emailDelivery, services, initialSer
             <p id={`${fieldId("prestation")}-erreur`} className="field-error">
               {errors.prestation}
             </p>
-          ) : initialService && !serviceTouched ? (
+          ) : preselected ? (
             <p id={`${fieldId("prestation")}-aide`} className="field-help flex items-center gap-2">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-orange" />
               Présélectionnée d&apos;après la page que vous venez de consulter
