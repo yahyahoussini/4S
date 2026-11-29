@@ -44,13 +44,12 @@ export const site = {
   },
   /**
    * Bureaux : l'adresse où 4S reçoit, utilisée pour le lien d'itinéraire.
-   * À COMPLÉTER : la fin de l'adresse transmise était tronquée (« … Bureau n° 15 Oa »).
-   * Renseigner le quartier dans `district` ; la ville est supposée être Casablanca.
+   * `district` est le quartier ; le laisser vide le retire de l'adresse affichée.
    */
   office: {
     street: "Salam 1, tranche C, lot 18V",
     complement: "Bureau n° 15",
-    district: "" as string,
+    district: "Oasis" as string,
     city: "Casablanca",
     country: "Maroc",
   },

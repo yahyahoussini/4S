@@ -69,14 +69,11 @@ Une page métier mène au formulaire avec sa prestation présélectionnée (`/co
 1. Héberger le site sur un service qui exécute Node.js 20.9 ou plus récent : `npm run build`, puis `npm start`.
 2. Définir `SITE_URL` avec le domaine retenu **avant** le build : URL canoniques, `robots.txt` et plan du
    site s'activent alors.
-3. Compléter `src/config/site.ts` : la fin de l'adresse des bureaux (`office.district`, marquée
-   « À COMPLÉTER ») et, s'il y a lieu, les autres numéros de téléphone (`phones`).
-4. Facultatif : renseigner `CONTACT_TO_EMAIL` et `SMTP_*` pour recevoir aussi les demandes par e-mail.
+3. Facultatif : renseigner `CONTACT_TO_EMAIL` et `SMTP_*` pour recevoir aussi les demandes par e-mail.
 
 À réunir côté 4S avant l'ouverture :
 
 - le nom de domaine et l'hébergement ;
-- l'adresse complète des bureaux et les numéros de téléphone à publier ;
 - l'accord des sociétés nommées sur le site (clients des attestations, sites des photos, références et
   fournisseurs) ;
 - les photos d'origine en grande taille, une photo d'un auvent réalisé par 4S pour l'ouverture de
