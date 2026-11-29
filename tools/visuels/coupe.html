@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 600; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Archivo'; font-weight: 700; src: url('/node_modules/@fontsource/archivo/files/archivo-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: transparent; }
+svg { display: block; width: 1200px; height: 640px; }
+.ink { stroke: #1B1D20; }
+.lbl { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; fill: #1B1D20; letter-spacing: .02em; }
+.num { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; fill: #1B1D20; text-anchor: middle; }
+.tag { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 11px; fill: #4A4F56; letter-spacing: .08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1B1D20" stroke-width="1.2" opacity=".55"/>
+    </pattern>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1B1D20" opacity=".5"/>
+      <circle cx="6.5" cy="6.5" r="1" fill="#1B1D20" opacity=".5"/>
+    </pattern>
+  </defs>
+
+  <g transform="translate(0,70)">
+    <!-- 01: whole-station frame -->
+    <rect x="46" y="-46" width="1108" height="590" fill="none" stroke="#A33B06" stroke-width="1.5" stroke-dasharray="7 6"/>
+
+    <!-- ground -->
+    <line x1="46" y1="340" x2="1154" y2="340" class="ink" stroke-width="2"/>
+
+    <!-- slab (dallage) -->
+    <rect x="455" y="340" width="660" height="13" fill="url(#hatch)" class="ink" stroke-width="1.5"/>
+
+    <!-- tank pit + tank -->
+    <rect x="96" y="353" width="330" height="170" fill="none" class="ink" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="124" y="418" width="274" height="88" rx="44" fill="#EAE6DC" class="ink" stroke-width="2"/>
+    <rect x="252" y="396" width="22" height="22" fill="#EAE6DC" class="ink" stroke-width="1.5"/>
+    <text x="261" y="468" class="tag" text-anchor="middle">Cuve</text>
+
+
+    <!-- pipes -->
+    <g fill="none" class="ink" stroke-width="3" stroke-linejoin="miter">
+      <path d="M318 418 V378 H596 V331"/>
+      <path d="M596 378 H986 V331"/>
+      <path d="M170 418 V378 H72 V150"/>
+      <path d="M214 418 V340"/>
+    </g>
+    <path d="M62 150 H82" class="ink" stroke-width="3"/>
+    <rect x="203" y="331" width="22" height="9" fill="#1B1D20"/>
+
+    <!-- foundations (massifs), drawn over the pipe run that passes behind them -->
+    <rect x="603" y="353" width="74" height="62" fill="#F4F1EA"/>
+    <rect x="893" y="353" width="74" height="62" fill="#F4F1EA"/>
+    <rect x="603" y="353" width="74" height="62" fill="url(#dots)" class="ink" stroke-width="1.5"/>
+    <rect x="893" y="353" width="74" height="62" fill="url(#dots)" class="ink" stroke-width="1.5"/>
+
+    <!-- islands + dispensers -->
+    <rect x="560" y="331" width="160" height="9" fill="#EAE6DC" class="ink" stroke-width="1.5"/>
+    <rect x="850" y="331" width="160" height="9" fill="#EAE6DC" class="ink" stroke-width="1.5"/>
+    <rect x="580" y="246" width="32" height="85" fill="#EAE6DC" class="ink" stroke-width="1.5"/>
+    <rect x="585" y="254" width="22" height="26" fill="none" class="ink" stroke-width="1.2"/>
+    <rect x="970" y="246" width="32" height="85" fill="#EAE6DC" class="ink" stroke-width="1.5"/>
+    <rect x="975" y="254" width="22" height="26" fill="none" class="ink" stroke-width="1.2"/>
+
+    <!-- pedestals -->
+    <rect x="621" y="290" width="38" height="41" fill="url(#dots)" class="ink" stroke-width="1.5"/>
+    <rect x="911" y="290" width="38" height="41" fill="url(#dots)" class="ink" stroke-width="1.5"/>
+
+    <!-- columns + braces -->
+    <rect x="631" y="74" width="18" height="216" fill="#1B1D20"/>
+    <rect x="921" y="74" width="18" height="216" fill="#1B1D20"/>
+    <g class="ink" stroke-width="6" stroke-linecap="butt">
+      <line x1="640" y1="130" x2="588" y2="78"/><line x1="640" y1="130" x2="692" y2="78"/>
+      <line x1="930" y1="130" x2="878" y2="78"/><line x1="930" y1="130" x2="982" y2="78"/>
+    </g>
+
+    <!-- beam + fascia + stripe -->
+    <rect x="522" y="62" width="526" height="13" fill="#4A4F56"/>
+    <rect x="510" y="12" width="550" height="50" fill="#1B1D20"/>
+    <rect x="510" y="50" width="550" height="4" fill="#E8590C"/>
+
+    <!-- dimensions -->
+    <g fill="none" stroke="#A33B06" stroke-width="1.5">
+      <line x1="510" y1="-14" x2="1060" y2="-14"/>
+      <line x1="510" y1="-22" x2="510" y2="4"/><line x1="1060" y1="-22" x2="1060" y2="4"/>
+      <line x1="1094" y1="75" x2="1094" y2="340"/>
+      <line x1="1086" y1="75" x2="1102" y2="75"/><line x1="1086" y1="340" x2="1102" y2="340"/>
+    </g>
+
+    <!-- markers -->
+    <g>
+      <!-- 01 -->
+      <circle cx="46" cy="-46" r="17" fill="#F4F1EA" stroke="#E8590C" stroke-width="2.5"/>
+      <text x="46" y="-41.5" class="num">01</text>
+      <text x="74" y="-56" class="lbl">Clés en main : l'ensemble</text>
+
+      <!-- 02 -->
+      <circle cx="785" cy="-14" r="17" fill="#F4F1EA" stroke="#E8590C" stroke-width="2.5"/>
+      <text x="785" y="-9.5" class="num">02</text>
+      <text x="812" y="-24" class="lbl">Bureau d'études</text>
+
+      <!-- 04 -->
+      <line x1="785" y1="75" x2="785" y2="150" stroke="#E8590C" stroke-width="2"/>
+      <circle cx="785" cy="167" r="17" fill="#F4F1EA" stroke="#E8590C" stroke-width="2.5"/>
+      <text x="785" y="171.5" class="num">04</text>
+      <text x="785" y="206" class="lbl" text-anchor="middle">Charpente</text>
+      <text x="785" y="223" class="lbl" text-anchor="middle">métallique</text>
+
+      <!-- 03 -->
+      <line x1="967" y1="390" x2="1040" y2="444" stroke="#E8590C" stroke-width="2"/>
+      <circle cx="1052" cy="454" r="17" fill="#F4F1EA" stroke="#E8590C" stroke-width="2.5"/>
+      <text x="1052" y="458.5" class="num">03</text>
+      <text x="1052" y="492" class="lbl" text-anchor="middle">Génie civil</text>
+
+      <!-- 05 -->
+      <line x1="490" y1="378" x2="490" y2="436" stroke="#E8590C" stroke-width="2"/>
+      <circle cx="490" cy="453" r="17" fill="#F4F1EA" stroke="#E8590C" stroke-width="2.5"/>
+      <text x="490" y="457.5" class="num">05</text>
+      <text x="490" y="491" class="lbl" text-anchor="middle">Tuyauterie</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>
