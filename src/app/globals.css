@@ -1,26 +1,468 @@
 @import "tailwindcss";
 
+/*
+ * Charte du site 4S : fond blanc cassé, graphite, orange chantier.
+ * L'orange est réservé aux actions et aux repères ; un texte posé sur
+ * l'orange est toujours graphite, pour rester lisible.
+ */
+@theme {
+  --color-paper: #f4f1ea;
+  --color-stone: #eae6dc;
+  --color-surface: #faf8f3;
+  --color-ink: #1b1d20;
+  --color-graphite: #33373c;
+  --color-slate: #4a4f56;
+  --color-steel: #5f656d;
+  --color-fog: #c9cdd2;
+  --color-ash: #8e949c;
+  --color-orange: #e8590c;
+  --color-orange-bright: #f26a1f;
+  --color-orange-deep: #a33b06;
+  --color-orange-soft: #f58a4b;
+  --color-alert: #a5281f;
+  --color-rule: rgb(27 29 32 / 0.2);
+  --color-rule-light: rgb(244 241 234 / 0.24);
+
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --header-h: 4rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 64rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --header-h: 4.75rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+
+  /* Focus clavier : contour graphite sur fond clair, blanc cassé sur fond sombre. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-paper);
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  address {
+    font-style: normal;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .container-site {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Lien d'évitement, visible seulement au clavier. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -6rem;
+    z-index: 60;
+    padding: 0.875rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+    outline-color: var(--color-orange);
+  }
+
+  /* Titres */
+  .h-display {
+    font-size: clamp(2.125rem, 1.25rem + 3.5vw, 3.375rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .h-page {
+    font-size: clamp(2rem, 1.3rem + 2.9vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .h-section {
+    font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.375rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .h-item {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem);
+    line-height: 1.5;
+    color: var(--color-graphite);
+  }
+
+  /* Repères : petites capitales à chasse fixe, comme les cotes d'un plan. */
+  .marker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+
+  .marker-orange {
+    color: var(--color-orange-deep);
+  }
+
+  .on-dark .marker {
+    color: var(--color-ash);
+  }
+
+  .on-dark .marker-orange {
+    color: var(--color-orange-soft);
+  }
+
+  /* Point de repère : carré orange devant un libellé. */
+  .marker-point {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .marker-point::before {
+    content: "";
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--color-orange);
+  }
+
+  /* Repère d'axe : lettre ou numéro cerclé. */
+  .axis {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1.5px solid currentColor;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .axis-lg {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* Bandeau d'auvent : bande graphite soulignée d'un filet orange. */
+  .fascia {
+    display: block;
+    height: 8px;
+    background: linear-gradient(to bottom, var(--color-ink) 0 6px, var(--color-orange) 6px 8px);
+  }
+
+  /* Boutons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.375rem;
+    padding: 0 1.5rem;
+    border: 1.5px solid transparent;
+    border-radius: 2px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-orange-bright);
+  }
+
+  .btn-secondary {
+    border-color: var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .on-dark .btn-secondary {
+    border-color: var(--color-paper);
+    color: var(--color-paper);
+  }
+
+  .on-dark .btn-secondary:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .btn-sm {
+    min-height: 2.875rem;
+    padding: 0 1.125rem;
+    font-size: 0.9375rem;
+  }
+
+  .btn-lg {
+    min-height: 3.625rem;
+    padding: 0 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .btn[aria-disabled="true"],
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  /* Lien avec flèche */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+  }
+
+  .link-arrow:hover {
+    color: var(--color-orange-deep);
+  }
+
+  .on-dark .link-arrow:hover {
+    color: var(--color-orange-soft);
+  }
+
+  /* Liens dans un texte courant */
+  .prose-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .prose-link:hover {
+    color: var(--color-orange-deep);
+  }
+
+  /* Formulaire */
+  .field-label {
+    font-size: 0.90625rem;
+    font-weight: 600;
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 3.125rem;
+    padding: 0.625rem 0.875rem;
+    border: 1.5px solid var(--color-steel);
+    border-radius: 2px;
+    background: #ffffff;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  select.field-input {
+    padding-right: 2.5rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d20' stroke-width='2.4' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
+    background-size: 1.125rem;
+  }
+
+  textarea.field-input {
+    min-height: 10.5rem;
+    resize: vertical;
+  }
+
+  .field-input:focus-visible {
+    border-color: var(--color-ink);
+  }
+
+  .field-input[aria-invalid="true"] {
+    border: 2px solid var(--color-alert);
+  }
+
+  .field-help {
+    font-size: 0.84375rem;
+    color: var(--color-slate);
+  }
+
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-alert);
+  }
+
+  .field-error::before {
+    content: "!";
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+    background: var(--color-alert);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  /* Légende d'image : dit toujours s'il s'agit d'une illustration ou d'une réalisation. */
+  .caption {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--color-slate);
+  }
+
+  /* Volet à ouvrir (détails des moyens matériels) */
+  .disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .disclosure > summary .disclosure-icon {
+    transition: transform 0.15s ease;
+  }
+
+  .disclosure[open] > summary .disclosure-icon {
+    transform: rotate(45deg);
+  }
+}
+
+/* Menu mobile : boîte de dialogue plein écran. */
+dialog.mobile-menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+dialog.mobile-menu::backdrop {
+  background: var(--color-ink);
+}
+
+html:has(dialog.mobile-menu[open]) {
+  overflow: hidden;
+}
+
+@media print {
+  .site-header,
+  .site-footer nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
 }

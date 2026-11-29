@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site 4S — Société du Spécialiste en Station Service
 
-## Getting Started
+Site B2B en français de 4S, entreprise de construction et d'aménagement de stations-service basée à Casablanca.
+Next.js 16 (App Router), TypeScript, Tailwind CSS 4.
 
-First, run the development server:
+## Lancer le site
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est alors sur http://localhost:3000. Pour la version de production :
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm start
+```
 
-## Learn More
+Contrôles : `npm run lint` et `npm run typecheck`.
 
-To learn more about Next.js, take a look at the following resources:
+## Ce qui se règle sans toucher aux pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Quoi | Où |
+| --- | --- |
+| Identité, adresses, téléphone, e-mail, WhatsApp, LinkedIn, menu | `src/config/site.ts` |
+| Domaine du site (URL canoniques, sitemap) | variable `SITE_URL` |
+| Envoi des demandes par e-mail | variables `CONTACT_TO_EMAIL` et `SMTP_*` |
+| Textes des cinq métiers et prestations complémentaires | `src/content/expertises.ts` |
+| Présentation, moyens, HSE, références | `src/content/company.ts` |
+| Photos et légendes des réalisations | `src/content/realisations.ts` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Les variables d'environnement sont décrites dans `.env.example`. `SITE_URL` est lue au moment du build :
+tant qu'elle est absente, les pages n'annoncent pas d'URL canonique et `/sitemap.xml` répond 404.
+Les liens internes sont toujours relatifs.
 
-## Deploy on Vercel
+## Demande d'étude
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Le formulaire de `/contact` valide la saisie, puis :
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **WhatsApp** (par défaut) : il ouvre WhatsApp sur le numéro de `site.whatsapp`, la demande déjà rédigée.
+   Le site précise que rien n'est envoyé tant que le visiteur n'a pas appuyé sur « Envoyer ».
+2. **E-mail**, si `CONTACT_TO_EMAIL` et la messagerie `SMTP_*` sont configurés : le serveur revalide la
+   demande, l'envoie, et ne confirme qu'après acceptation par le serveur de messagerie. Un refus ou une
+   panne est annoncé comme tel, et la saisie est conservée.
+3. **Copie** : « Copier ma demande », puis « Ouvrir LinkedIn ». C'est le seul parcours proposé si
+   `site.whatsapp` vaut `null` et qu'aucune messagerie n'est configurée.
+
+Une page métier mène au formulaire avec sa prestation présélectionnée (`/contact?prestation=<slug>`).
+
+## Ajouter du contenu
+
+- **Une réalisation** : déposer la photo dans `src/assets/realisations/`, l'importer dans
+  `src/content/realisations.ts` et l'ajouter à un groupe, avec sa légende et son texte alternatif.
+- **Un métier** : ajouter son entrée dans `src/content/expertises.ts`, puis créer
+  `src/app/expertises/<slug>/page.tsx` sur le modèle des cinq pages existantes.
+
+## Visuels et droits
+
+- `src/assets/marque/` : logo 4S fourni par l'entreprise, détouré pour les fonds clairs.
+- `src/assets/realisations/` : photographies de chantier de 4S, extraites de son dossier de présentation.
+  Le site les légende « Réalisation 4S ».
+- `src/assets/visuels/` : images de synthèse d'un auvent, produites pour ce projet (`tools/visuels/`).
+  Le site les légende « Image de synthèse d'illustration — pas une réalisation 4S ».
+- `src/fonts/` : Archivo et JetBrains Mono, sous licence SIL Open Font License.
