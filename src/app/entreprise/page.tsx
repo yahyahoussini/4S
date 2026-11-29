@@ -54,7 +54,7 @@ const legalRows: [string, string][] = [
 
 function Disclosure({ title, summary, children }: { title: string; summary: string; children: React.ReactNode }) {
   return (
-    <details className="disclosure border-t border-rule">
+    <details data-reveal className="disclosure border-t border-rule">
       <summary>
         <span className="flex flex-col gap-0.5">
           <h3 className="text-[1.1875rem] font-bold leading-snug">{title}</h3>
@@ -118,7 +118,7 @@ export default function CompanyPage() {
       </section>
 
       <section aria-label="Repères" className="container-site pb-12">
-        <dl className="grid grid-cols-2 gap-px border border-rule bg-rule lg:grid-cols-4">
+        <dl className="enter grid grid-cols-2 gap-px border border-rule bg-rule lg:grid-cols-4" style={{ "--i": 3 } as React.CSSProperties}>
           {keyFacts.map((fact) => (
             <div key={fact.label} className="flex flex-col gap-2 bg-paper px-4 pb-6 pt-5 sm:px-6">
               <dt className="marker">{fact.label}</dt>
@@ -134,7 +134,7 @@ export default function CompanyPage() {
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
-                className="flex min-h-11 items-center gap-2.5 border border-rule px-3.5 text-[0.9375rem] font-semibold hover:border-ink"
+                className="chip flex min-h-11 items-center gap-2.5 border border-rule px-3.5 text-[0.9375rem] font-semibold"
               >
                 <span className="font-mono text-xs text-orange-deep">{"ABCDEF"[index]}</span>
                 {section.label}
@@ -158,7 +158,7 @@ export default function CompanyPage() {
                   {paragraph}
                 </p>
               ))}
-              <blockquote className="mt-2 border-t border-rule pt-5">
+              <blockquote data-reveal className="mt-2 border-t border-rule pt-5">
                 <p className="text-[1.375rem] font-bold leading-snug tracking-[-0.01em]">« {presentation.motto}&nbsp;»</p>
                 <footer className="marker mt-3">La ligne de conduite de 4S</footer>
               </blockquote>
@@ -168,8 +168,8 @@ export default function CompanyPage() {
               <h3 className="marker mb-3.5">Cinq métiers</h3>
               <ul className="border-b border-rule">
                 {expertises.map((expertise) => (
-                  <li key={expertise.slug} className="border-t border-rule">
-                    <Link href={routes.expertise(expertise.slug)} className="group flex min-h-[3.625rem] items-center gap-6 py-2">
+                  <li key={expertise.slug} data-reveal className="border-t border-rule">
+                    <Link href={routes.expertise(expertise.slug)} className="row-link group flex min-h-[3.625rem] items-center gap-6 py-2">
                       <span className="w-8 shrink-0 font-mono text-[0.84375rem] text-orange-deep">{expertise.number}</span>
                       <span className="grow text-xl font-bold leading-snug group-hover:text-orange-deep">{expertise.title}</span>
                       <ArrowRight />
@@ -183,7 +183,7 @@ export default function CompanyPage() {
               <h3 className="marker mb-3.5">Prestations complémentaires</h3>
               <ul className="border-b border-rule">
                 {complementaryServices.map((service) => (
-                  <li key={service.slug} className="flex flex-col gap-1 border-t border-rule py-4">
+                  <li key={service.slug} data-reveal className="flex flex-col gap-1 border-t border-rule py-4">
                     <span className="text-[1.125rem] font-bold leading-snug">{service.title}</span>
                     <span className="text-[0.96875rem] text-slate">{service.text}</span>
                   </li>
@@ -207,7 +207,7 @@ export default function CompanyPage() {
             </SectionHeading>
           }
         >
-          <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2">
+          <ul data-reveal className="grid gap-px border border-rule bg-rule sm:grid-cols-2">
             {organisation.map((group) => (
               <li key={group.title} className="flex flex-col gap-3 bg-stone p-6">
                 <h3 className="text-[1.1875rem] font-bold leading-snug">{group.title}</h3>
@@ -336,7 +336,7 @@ export default function CompanyPage() {
               <p className="marker">Politique HSE signée par le gérant le {hse.policyDate}</p>
               <ul className="grid gap-x-12 border-b border-rule-light md:grid-cols-2">
                 {hse.commitments.map((commitment) => (
-                  <li key={commitment} className="flex gap-3.5 border-t border-rule-light py-4 text-fog">
+                  <li key={commitment} data-reveal className="flex gap-3.5 border-t border-rule-light py-4 text-fog">
                     <span aria-hidden="true" className="mt-[0.6875rem] h-1.5 w-1.5 shrink-0 bg-orange" />
                     {commitment}
                   </li>
@@ -347,7 +347,7 @@ export default function CompanyPage() {
 
           <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {hse.practices.map((practice) => (
-              <div key={practice.title} className="flex flex-col gap-2">
+              <div key={practice.title} data-reveal className="flex flex-col gap-2">
                 <h3 className="text-lg font-bold">{practice.title}</h3>
                 <p className="text-[0.96875rem] text-fog">{practice.text}</p>
               </div>
@@ -359,7 +359,7 @@ export default function CompanyPage() {
               <h3 className="marker">Résultats et distinctions</h3>
               <ul className="flex flex-col gap-5">
                 {hse.results.map((result) => (
-                  <li key={result.title} className="flex flex-col gap-1">
+                  <li key={result.title} data-reveal className="flex flex-col gap-1">
                     <span className="font-mono text-[0.78125rem] text-orange-soft">{result.date}</span>
                     <span className="text-[1.125rem] font-bold leading-snug">{result.title}</span>
                     <span className="text-[0.96875rem] text-fog">{result.text}</span>
@@ -371,7 +371,7 @@ export default function CompanyPage() {
               <h3 className="marker">Formations et habilitations</h3>
               <ul className="flex flex-col gap-2.5 text-fog">
                 {hse.trainings.map((training) => (
-                  <li key={training} className="flex gap-3.5">
+                  <li key={training} data-reveal className="flex gap-3.5">
                     <span aria-hidden="true" className="mt-[0.6875rem] h-1.5 w-1.5 shrink-0 bg-orange" />
                     {training}
                   </li>
@@ -403,7 +403,7 @@ export default function CompanyPage() {
               <h3 className="marker mb-3.5">Attestations de référence</h3>
               <ul className="border-b border-rule">
                 {referenceLetters.map((letter) => (
-                  <li key={letter.client} className="flex flex-col gap-1.5 border-t border-rule py-5">
+                  <li key={letter.client} data-reveal className="flex flex-col gap-1.5 border-t border-rule py-5">
                     <span className="font-mono text-[0.78125rem] text-orange-deep">{letter.date}</span>
                     <span className="h-item">
                       {letter.client}
@@ -418,7 +418,7 @@ export default function CompanyPage() {
               <h3 className="marker mb-3.5">Références et fournisseurs</h3>
               <ul className="flex flex-wrap gap-2.5">
                 {partners.map((partner) => (
-                  <li key={partner} className="border border-rule px-3.5 py-2 text-[0.96875rem] font-semibold">
+                  <li key={partner} data-reveal className="border border-rule px-3.5 py-2 text-[0.96875rem] font-semibold">
                     {partner}
                   </li>
                 ))}
@@ -456,7 +456,7 @@ export default function CompanyPage() {
         >
           <dl className="border-b border-rule">
             {legalRows.map(([term, detail]) => (
-              <div key={term} className="flex flex-wrap gap-x-8 gap-y-0.5 border-t border-rule py-3.5">
+              <div key={term} data-reveal className="flex flex-wrap gap-x-8 gap-y-0.5 border-t border-rule py-3.5">
                 <dt className="marker w-60 shrink-0 leading-[2.2]">{term}</dt>
                 <dd className="min-w-[min(100%,16rem)] flex-1 text-lg font-semibold">{detail}</dd>
               </div>

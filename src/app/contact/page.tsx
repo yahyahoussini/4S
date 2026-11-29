@@ -39,7 +39,7 @@ export default function ContactPage() {
       </section>
 
       {/* Accès rapide sur petit écran : appeler, écrire sur WhatsApp, s'y rendre */}
-      <nav aria-label="Contact direct" className="container-site pb-8 lg:hidden">
+      <nav aria-label="Contact direct" className="enter container-site pb-8 lg:hidden" style={{ "--i": 3 } as React.CSSProperties}>
         <ul className="grid grid-cols-2 gap-2.5">
           {mainPhone ? (
             <li className="col-span-2">
@@ -79,7 +79,8 @@ export default function ContactPage() {
         <section
           id="demande"
           aria-labelledby="titre-formulaire"
-          className="-mx-5 scroll-mt-24 border-y border-rule bg-surface px-5 py-8 sm:mx-0 sm:border sm:p-10"
+          style={{ "--i": 3 } as React.CSSProperties}
+          className="enter -mx-5 scroll-mt-24 border-y border-rule bg-surface px-5 py-8 sm:mx-0 sm:border sm:p-10"
         >
           <h2 id="titre-formulaire" className="mb-6 text-[1.625rem] font-bold leading-tight tracking-[-0.01em]">
             Votre demande d&apos;étude
@@ -93,7 +94,7 @@ export default function ContactPage() {
           />
         </section>
 
-        <aside aria-labelledby="titre-coordonnees" className="flex flex-col gap-7">
+        <aside aria-labelledby="titre-coordonnees" className="enter flex flex-col gap-7" style={{ "--i": 4 } as React.CSSProperties}>
           <Fascia />
           <h2 id="titre-coordonnees" className="text-[1.625rem] font-bold leading-tight tracking-[-0.01em]">
             Coordonnées

@@ -67,11 +67,11 @@ export function MobileMenu({
           </div>
 
           <nav aria-label="Navigation principale" className="flex grow flex-col px-5 pt-3">
-            {items.map((item) => {
+            {items.map((item, index) => {
               const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
               const isExpertises = item.href === "/expertises";
               return (
-                <div key={item.href} className="border-b border-rule-light">
+                <div key={item.href} className="menu-item border-b border-rule-light" style={{ "--i": index } as React.CSSProperties}>
                   <Link
                     href={item.href}
                     onClick={close}
@@ -101,7 +101,7 @@ export function MobileMenu({
             })}
           </nav>
 
-          <div className="flex shrink-0 flex-col gap-4 px-5 pb-7 pt-5">
+          <div className="menu-item flex shrink-0 flex-col gap-4 px-5 pb-7 pt-5" style={{ "--i": items.length } as React.CSSProperties}>
             <Link href={action.href} onClick={close} className="btn btn-primary btn-lg">
               {action.label}
               <ArrowRight />

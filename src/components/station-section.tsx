@@ -220,7 +220,7 @@ function Drawing({
         const labelY = below ? cy + radius + 8 + size.label * 0.8 : cy - 10;
 
         return (
-          <g key={expertise.number}>
+          <g key={expertise.number} data-repere={expertise.number} className="coupe-repere">
             {leader}
             <circle cx={cx} cy={cy} r={radius} fill={active ? ORANGE : PAPER} stroke={ORANGE} strokeWidth="2.5" />
             <text x={cx} y={round(cy + size.number * 0.35)} textAnchor="middle" fontSize={size.number} fontWeight="600" fill={INK}>

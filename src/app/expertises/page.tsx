@@ -30,7 +30,7 @@ export default function ExpertisesPage() {
       </section>
 
       <section aria-label="Où intervient chaque métier" className="container-site pb-14 lg:pb-[4.5rem]">
-        <figure className="flex flex-col gap-3 border-t border-rule pt-6">
+        <figure className="enter flex flex-col gap-3 border-t border-rule pt-6" style={{ "--i": 3 } as React.CSSProperties}>
           <StationSection layout="page" />
           <figcaption className="caption">Coupe de principe, sans échelle — où intervient chaque métier</figcaption>
         </figure>
@@ -42,14 +42,16 @@ export default function ExpertisesPage() {
         </h2>
         <ul className="border-b border-rule">
           {expertises.map((expertise) => (
-            <li key={expertise.slug} className="border-t border-rule">
+            <li key={expertise.slug} data-reveal className="border-t border-rule">
               <Link
                 href={routes.expertise(expertise.slug)}
-                className="group grid grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] items-start gap-x-4 gap-y-3 py-6 lg:grid-cols-[2.75rem_minmax(0,2fr)_minmax(0,1fr)_2.75rem] lg:gap-x-8 lg:py-[1.875rem]"
+                // Survoler une ligne allume son repère sur la coupe, et inversement (voir `globals.css`).
+                data-metier={expertise.number}
+                className="row-link group grid grid-cols-[2.75rem_minmax(0,1fr)_1.5rem] items-start gap-x-4 gap-y-3 py-6 lg:grid-cols-[2.75rem_minmax(0,2fr)_minmax(0,1fr)_2.75rem] lg:gap-x-8 lg:py-[1.875rem]"
               >
                 <span className="axis axis-lg text-orange-deep">{expertise.number}</span>
                 <span className="flex flex-col gap-2">
-                  <span className="text-[1.375rem] font-bold leading-tight tracking-[-0.012em] group-hover:text-orange-deep lg:text-[1.6875rem]">
+                  <span className="row-shift text-[1.375rem] font-bold leading-tight tracking-[-0.012em] group-hover:text-orange-deep lg:text-[1.6875rem]">
                     <Typo>{expertise.title}</Typo>
                   </span>
                   <span className="max-w-[39rem] text-slate">{expertise.tagline}</span>
@@ -58,7 +60,7 @@ export default function ExpertisesPage() {
                   <span className="marker">Quand</span>
                   <span>{expertise.when}</span>
                 </span>
-                <span className="col-start-3 row-start-1 flex h-11 items-center justify-end lg:col-start-4 lg:justify-center">
+                <span className="row-arrow col-start-3 row-start-1 flex h-11 items-center justify-end lg:col-start-4 lg:justify-center">
                   <ArrowRight size={20} />
                 </span>
               </Link>
@@ -69,7 +71,7 @@ export default function ExpertisesPage() {
 
       <section aria-labelledby="titre-complementaires" className="bg-stone">
         <div className="container-site grid gap-x-16 gap-y-8 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:py-20">
-          <div className="flex flex-col gap-3.5">
+          <div data-reveal className="flex flex-col gap-3.5">
             <p className="marker marker-orange">Autour des cinq métiers</p>
             <h2 id="titre-complementaires" className="h-section max-w-[24rem]">
               Prestations complémentaires
@@ -79,7 +81,7 @@ export default function ExpertisesPage() {
               d&apos;atelier.
             </p>
           </div>
-          <ul className="grid gap-px self-start border border-rule bg-rule sm:grid-cols-2">
+          <ul data-reveal className="grid gap-px self-start border border-rule bg-rule sm:grid-cols-2">
             {complementaryServices.map((service) => (
               <li key={service.slug} className="flex flex-col gap-2.5 bg-stone p-6">
                 <h3 className="text-[1.1875rem] font-bold leading-snug">

@@ -70,15 +70,21 @@ export function ExpertiseView({ slug }: { slug: string }) {
 
         <div className="grid items-center gap-x-[4.5rem] gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="flex flex-col gap-5 lg:gap-[1.375rem]">
-            <p className="marker marker-orange flex items-center gap-3">
+            <p className="enter marker marker-orange flex items-center gap-3">
               <span className="axis axis-lg h-[2.125rem] w-[2.125rem] text-xs">{expertise.number}</span>
               Métier {expertise.number} sur {String(expertises.length).padStart(2, "0")}
             </p>
-            <h1 id="titre-metier" className="h-page text-[clamp(2.25rem,1.4rem+3.4vw,3.75rem)] leading-[1.02] tracking-[-0.028em]">
+            <h1
+              id="titre-metier"
+              style={{ "--i": 1 } as React.CSSProperties}
+              className="enter h-page text-[clamp(2.25rem,1.4rem+3.4vw,3.75rem)] leading-[1.02] tracking-[-0.028em]"
+            >
               <Typo>{expertise.title}</Typo>
             </h1>
-            <p className="lead max-w-[32.5rem]">{expertise.lead}</p>
-            <Link href={routes.studyRequest(expertise.slug)} className="btn btn-primary mt-1.5 self-start">
+            <p className="enter lead max-w-[32.5rem]" style={{ "--i": 2 } as React.CSSProperties}>
+              {expertise.lead}
+            </p>
+            <Link href={routes.studyRequest(expertise.slug)} className="enter btn btn-primary mt-1.5 self-start" style={{ "--i": 3 } as React.CSSProperties}>
               {isTurnkey ? primaryAction : "Demander une étude pour ce lot"}
               <ArrowRight />
             </Link>
@@ -106,7 +112,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
               eager
             />
           ) : (
-            <figure className="flex min-w-0 flex-col gap-2.5">
+            <figure className="enter flex min-w-0 flex-col gap-2.5" style={{ "--i": 2 } as React.CSSProperties}>
               <StationSection highlight={expertise.number} layout="column" />
               <figcaption className="caption">Coupe de principe, sans échelle — dessin d&apos;illustration</figcaption>
             </figure>
@@ -122,7 +128,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
       >
         <ul className="border-b border-rule">
           {expertise.scope.map((item) => (
-            <li key={item.title} className="flex flex-col gap-2 border-t border-rule py-6">
+            <li key={item.title} data-reveal className="flex flex-col gap-2 border-t border-rule py-6">
               <h3 className="h-item">
                 <Typo>{item.title}</Typo>
               </h3>
@@ -139,7 +145,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
       {/* B — à quel moment la prestation intervient */}
       <section aria-labelledby="titre-moment" className="on-dark border-t-[3px] border-orange bg-ink text-paper">
         <div className="container-site flex flex-col gap-10 py-16 lg:gap-11 lg:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
             <div className="flex flex-col gap-3.5">
               <p className="marker marker-orange">B — Calendrier</p>
               <h2 id="titre-moment" className="h-section max-w-[35rem]">
@@ -149,7 +155,9 @@ export function ExpertiseView({ slug }: { slug: string }) {
             <p className="max-w-[27.5rem] text-fog">{expertise.timing.summary}</p>
           </div>
 
-          <Schedule highlight={expertise.timing.highlight} description={scheduleDescription} />
+          <div data-reveal>
+            <Schedule highlight={expertise.timing.highlight} description={scheduleDescription} />
+          </div>
 
           <dl className="grid gap-x-12 gap-y-7 md:grid-cols-3">
             {[
@@ -157,7 +165,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
               ["Pendant", expertise.timing.during],
               ["Après", expertise.timing.after],
             ].map(([term, detail]) => (
-              <div key={term} className="flex flex-col gap-2">
+              <div key={term} data-reveal className="flex flex-col gap-2">
                 <dt className="text-lg font-bold">{term}</dt>
                 <dd className="text-fog">{detail}</dd>
               </div>
@@ -179,7 +187,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
       >
         <ul className="grid gap-x-12 md:grid-cols-2">
           {expertise.information.map((item) => (
-            <li key={item} className="flex gap-3.5 border-t border-rule py-[1.125rem]">
+            <li key={item} data-reveal className="flex gap-3.5 border-t border-rule py-[1.125rem]">
               <ChecklistIcon size={20} className="mt-0.5 shrink-0 text-orange-deep" />
               <span>{item}</span>
             </li>
@@ -191,7 +199,7 @@ export function ExpertiseView({ slug }: { slug: string }) {
       {gallery.length > 0 ? (
         <section aria-labelledby="titre-travaux" className="border-t border-rule">
           <div className="container-site py-16 lg:py-20">
-            <div className="mb-9 flex flex-wrap items-end justify-between gap-x-16 gap-y-4">
+            <div data-reveal className="mb-9 flex flex-wrap items-end justify-between gap-x-16 gap-y-4">
               <div className="flex flex-col gap-3.5">
                 <p className="marker marker-orange">D — Sur le terrain</p>
                 <h2 id="titre-travaux" className="h-section">

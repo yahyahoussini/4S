@@ -46,7 +46,7 @@ function Hero() {
             // Image principale de la page : chargée tout de suite, en priorité (une seule des deux sources est téléchargée).
             loading="eager"
             fetchPriority="high"
-            className="block aspect-[4/3] max-h-[62svh] w-full object-cover object-[center_35%] sm:aspect-[3/2] sm:object-[center_17%] lg:absolute lg:bottom-0 lg:left-0 lg:aspect-auto lg:h-auto lg:max-h-none"
+            className="enter-image block aspect-[4/3] max-h-[62svh] w-full object-cover object-[center_35%] sm:aspect-[3/2] sm:object-[center_17%] lg:absolute lg:bottom-0 lg:left-0 lg:aspect-auto lg:h-auto lg:max-h-none"
           />
         </picture>
         <div
@@ -60,15 +60,15 @@ function Hero() {
 
       <div className="container-site py-8 lg:flex lg:grow lg:items-center lg:pb-20 lg:pt-10">
         <div className="flex max-w-[34rem] flex-col gap-5 lg:max-w-[min(34rem,42vw)] lg:gap-6">
-          <p className="marker marker-point">Casablanca · Maroc</p>
+          <p className="enter marker marker-point">Casablanca · Maroc</p>
           {/* Sous 360 px de large, un corps un peu plus petit garde « aménagement de » sur une même ligne. */}
-          <h1 id="titre-accueil" className="h-display max-[359px]:text-[1.875rem] lg:text-[clamp(2.5rem,0.6rem+3.2vw,3.375rem)]">
+          <h1 id="titre-accueil" style={{ "--i": 1 } as React.CSSProperties} className="enter h-display max-[359px]:text-[1.875rem] lg:text-[clamp(2.5rem,0.6rem+3.2vw,3.375rem)]">
             <Typo>Construction et aménagement de stations-service au Maroc</Typo>
           </h1>
-          <p className="lead max-w-[30rem]">
+          <p className="enter lead max-w-[30rem]" style={{ "--i": 2 } as React.CSSProperties}>
             De l&apos;étude aux travaux, 4S prend en charge votre station clés en main ou un lot technique précis.
           </p>
-          <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="enter mt-1 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--i": 3 } as React.CSSProperties}>
             <Link href={routes.studyRequest()} className="btn btn-primary">
               {primaryAction}
               <ArrowRight />
@@ -102,16 +102,18 @@ function EntryCard({
 }) {
   return (
     <Link href={href} className={`group flex flex-col gap-4 bg-ink py-10 lg:gap-[1.125rem] lg:py-14 ${className}`}>
-      <span className="marker marker-orange flex items-center gap-3">
+      <span data-reveal className="marker marker-orange flex items-center gap-3">
         <span className="axis">{axis}</span>
         {marker}
       </span>
-      <span className="max-w-[30rem] text-[1.5625rem] font-bold leading-[1.15] tracking-[-0.015em] lg:text-[1.9375rem]">
+      <span data-reveal className="max-w-[30rem] text-[1.5625rem] font-bold leading-[1.15] tracking-[-0.015em] lg:text-[1.9375rem]">
         <Typo>{title}</Typo>
       </span>
-      <span className="max-w-[30rem] text-fog">{text}</span>
-      <span className="mt-1.5 flex items-center gap-4 font-bold">
-        <span className="flex h-12 w-12 items-center justify-center bg-orange text-ink transition-colors group-hover:bg-orange-bright">
+      <span data-reveal className="max-w-[30rem] text-fog">
+        {text}
+      </span>
+      <span data-reveal className="mt-1.5 flex items-center gap-4 font-bold">
+        <span className="arrow-box flex h-12 w-12 items-center justify-center bg-orange text-ink transition-colors duration-300 group-hover:bg-paper">
           <ArrowRight size={20} />
         </span>
         <span className="group-hover:underline group-hover:underline-offset-4">{action}</span>
@@ -153,7 +155,7 @@ export default function HomePage() {
 
       {/* Les cinq métiers */}
       <section aria-labelledby="titre-metiers" className="container-site py-16 lg:py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-16 gap-y-5 lg:mb-12">
+        <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-16 gap-y-5 lg:mb-12">
           <div className="flex flex-col gap-4">
             <p className="marker marker-orange">Métiers 01 — 05</p>
             <h2 id="titre-metiers" className="h-section max-w-[40rem] text-[clamp(1.8125rem,1.4rem+1.9vw,2.625rem)]">
@@ -166,17 +168,17 @@ export default function HomePage() {
         </div>
         <ul className="border-b border-rule">
           {expertises.map((expertise) => (
-            <li key={expertise.slug} className="border-t border-rule">
+            <li key={expertise.slug} data-reveal className="border-t border-rule">
               <Link
                 href={routes.expertise(expertise.slug)}
-                className="group grid grid-cols-[2.5rem_minmax(0,1fr)_1.5rem] items-center gap-x-4 gap-y-1.5 py-5 lg:grid-cols-[3.25rem_minmax(0,1fr)_minmax(0,1.3fr)_2.75rem] lg:gap-x-7 lg:py-6"
+                className="row-link group grid grid-cols-[2.5rem_minmax(0,1fr)_1.5rem] items-center gap-x-4 gap-y-1.5 py-5 lg:grid-cols-[3.25rem_minmax(0,1fr)_minmax(0,1.3fr)_2.75rem] lg:gap-x-7 lg:py-6"
               >
                 <span className="font-mono text-sm font-medium text-orange-deep">{expertise.number}</span>
-                <span className="text-[1.25rem] font-bold leading-tight tracking-[-0.01em] group-hover:text-orange-deep lg:text-[1.5625rem]">
+                <span className="row-shift text-[1.25rem] font-bold leading-tight tracking-[-0.01em] group-hover:text-orange-deep lg:text-[1.5625rem]">
                   <Typo>{expertise.title}</Typo>
                 </span>
                 <span className="col-start-2 text-[0.96875rem] text-slate lg:col-start-3 lg:text-base">{expertise.tagline}</span>
-                <span className="col-start-3 row-start-1 flex justify-end lg:col-start-4 lg:justify-center">
+                <span className="row-arrow col-start-3 row-start-1 flex justify-end lg:col-start-4 lg:justify-center">
                   <ArrowRight size={20} />
                 </span>
               </Link>
@@ -188,7 +190,7 @@ export default function HomePage() {
       {/* Travaux réalisés */}
       <section aria-labelledby="titre-realisations" className="border-t border-rule">
         <div className="container-site py-16 lg:py-24">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+          <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
             <div className="flex flex-col gap-4">
               <p className="marker marker-orange">Sur le terrain</p>
               <h2 id="titre-realisations" className="h-section max-w-[36rem]">
@@ -220,7 +222,7 @@ export default function HomePage() {
       {/* L'entreprise en quelques repères */}
       <section aria-labelledby="titre-entreprise" className="bg-stone">
         <div className="container-site grid gap-x-20 gap-y-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:py-24">
-          <div className="flex flex-col gap-5">
+          <div data-reveal className="flex flex-col gap-5">
             <p className="marker marker-orange">L&apos;entreprise</p>
             <h2 id="titre-entreprise" className="h-section max-w-[32rem]">
               Une société de Casablanca, à l&apos;œuvre depuis {site.foundedYear}
@@ -238,7 +240,7 @@ export default function HomePage() {
               <ArrowRight />
             </Link>
           </div>
-          <dl className="grid grid-cols-2 gap-px self-start border border-rule bg-rule">
+          <dl data-reveal className="grid grid-cols-2 gap-px self-start border border-rule bg-rule">
             {keyFacts.map((fact) => (
               <div key={fact.label} className="flex flex-col gap-2 bg-stone px-4 pb-6 pt-5 sm:px-6 sm:pb-7 sm:pt-6">
                 <dt className="marker">{fact.label}</dt>

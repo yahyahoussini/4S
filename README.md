@@ -63,6 +63,11 @@ Seul l'envoi par e-mail, s'il est configuré, exécute du code sur le serveur.
   `src/content/realisations.ts` et l'ajouter à un groupe, avec sa légende et son texte alternatif.
 - **Un métier** : ajouter son entrée dans `src/content/expertises.ts`, puis créer
   `src/app/expertises/<slug>/page.tsx` sur le modèle des cinq pages existantes.
+- **Animations** : un bloc marqué `data-reveal` apparaît à son entrée dans l'écran (`data-reveal="image"`
+  pour une photo, `"line"` pour un filet) ; `className="enter"` anime un bloc du premier écran. Les styles
+  sont dans `src/app/globals.css` (« Mouvement et interactions »), le script de démarrage dans
+  `src/app/layout.tsx`. Sans JavaScript, ou si le visiteur a demandé à réduire les animations, tout le
+  contenu s'affiche d'emblée.
 - **Ponctuation** : dans `src/content/`, écrire les textes avec des espaces ordinaires. Le site rend
   insécables celles qui précèdent « : ; ? ! » et celles des guillemets (`src/lib/typographie.ts`), pour
   qu'un signe ne passe jamais seul à la ligne. Dans les pages et les composants, elles s'écrivent `&nbsp;`.

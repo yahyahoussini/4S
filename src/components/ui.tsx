@@ -27,11 +27,15 @@ export function PageIntro({
 }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="marker marker-point">{marker}</p>
-      <h1 id={id} className="h-page">
+      <p className="enter marker marker-point">{marker}</p>
+      <h1 id={id} className="enter h-page" style={{ "--i": 1 } as React.CSSProperties}>
         <Typo>{title}</Typo>
       </h1>
-      {lead ? <p className="lead max-w-[42rem]">{lead}</p> : null}
+      {lead ? (
+        <p className="enter lead max-w-[42rem]" style={{ "--i": 2 } as React.CSSProperties}>
+          {lead}
+        </p>
+      ) : null}
       {children}
     </div>
   );
@@ -50,7 +54,7 @@ export function SectionHeading({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3.5">
+    <div data-reveal className="flex flex-col gap-3.5">
       <p className="marker marker-orange">{marker}</p>
       <h2 id={id} className="h-section max-w-[24rem]">
         <Typo>{title}</Typo>
@@ -107,16 +111,19 @@ export function Figure({
   eager?: boolean;
 }) {
   return (
-    <figure className={`flex flex-col gap-2.5 ${className}`}>
-      <Image
-        src={image}
-        alt={alt}
-        sizes={sizes}
-        placeholder="blur"
-        loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : undefined}
-        className={`block w-full bg-stone object-cover ${imageClassName}`}
-      />
+    // Une image du haut de page s'affiche tout de suite ; les autres se découvrent à leur entrée dans l'écran.
+    <figure data-reveal={eager ? undefined : "image"} className={`flex flex-col gap-2.5 ${eager ? "enter" : ""} ${className}`}>
+      <span className="figure-frame">
+        <Image
+          src={image}
+          alt={alt}
+          sizes={sizes}
+          placeholder="blur"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
+          className={`block w-full object-cover ${imageClassName}`}
+        />
+      </span>
       <figcaption className="flex flex-col gap-0.5">
         {caption ? <span className="text-[0.9375rem] font-semibold leading-snug">{caption}</span> : null}
         <span className="caption">
@@ -144,9 +151,11 @@ export function RequestBand({
 }) {
   return (
     <section aria-labelledby={id} className="container-site py-16 lg:py-24">
-      <Fascia />
+      <span data-reveal="line" className="block">
+        <Fascia />
+      </span>
       <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 pt-10">
-        <div className="flex min-w-0 max-w-[44rem] flex-col gap-4">
+        <div data-reveal className="flex min-w-0 max-w-[44rem] flex-col gap-4">
           <h2 id={id} className="h-section !max-w-none text-[clamp(1.875rem,1.4rem+2vw,2.875rem)]">
             <Typo>{title}</Typo>
           </h2>
@@ -160,10 +169,12 @@ export function RequestBand({
             </p>
           ) : null}
         </div>
-        <Link href={routes.studyRequest(service)} className="btn btn-primary btn-lg">
-          {primaryAction}
-          <ArrowRight />
-        </Link>
+        <div data-reveal>
+          <Link href={routes.studyRequest(service)} className="btn btn-primary btn-lg">
+            {primaryAction}
+            <ArrowRight />
+          </Link>
+        </div>
       </div>
     </section>
   );

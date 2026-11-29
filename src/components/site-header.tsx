@@ -8,9 +8,9 @@ import { mainNavigation, officeLines, primaryAction, routes, site } from "@/conf
 import { expertises } from "@/content/expertises";
 
 /**
- * En-tête commun. Sur ordinateur, il n'a pas de fond : sur l'accueil, l'image
- * d'ouverture passe dessous. Sur petit écran, il reste collé en haut de page
- * pour garder l'action principale et le menu à portée.
+ * En-tête commun, collé en haut de page. Sur ordinateur, il n'a pas de fond tant que la page n'a pas
+ * défilé : sur l'accueil, l'image d'ouverture passe dessous. Dès que l'on défile, il prend un fond de
+ * verre dépoli (voir `globals.css`). Sans JavaScript, il reste simplement en haut de la page.
  */
 export function SiteHeader() {
   return (

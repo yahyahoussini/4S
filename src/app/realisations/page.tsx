@@ -29,13 +29,13 @@ export default function ProjectsPage() {
           title="Travaux réalisés"
           lead="Installations carburant, tuyauterie de stations-service, levage de cuves et génie civil&nbsp;: des travaux menés par les équipes de 4S."
         />
-        <nav aria-label="Sur cette page">
+        <nav aria-label="Sur cette page" className="enter" style={{ "--i": 3 } as React.CSSProperties}>
           <ul className="flex flex-wrap gap-x-2.5 gap-y-2.5">
             {projectGroups.map((group, index) => (
               <li key={group.id}>
                 <a
                   href={`#${group.id}`}
-                  className="flex min-h-11 items-center gap-2.5 border border-rule px-3.5 text-[0.9375rem] font-semibold hover:border-ink"
+                  className="chip flex min-h-11 items-center gap-2.5 border border-rule px-3.5 text-[0.9375rem] font-semibold"
                 >
                   <span className="font-mono text-xs text-orange-deep">{letters[index]}</span>
                   {group.title}
@@ -45,7 +45,7 @@ export default function ProjectsPage() {
             <li>
               <a
                 href="#references"
-                className="flex min-h-11 items-center gap-2.5 border border-rule px-3.5 text-[0.9375rem] font-semibold hover:border-ink"
+                className="chip flex min-h-11 items-center gap-2.5 border border-rule px-3.5 text-[0.9375rem] font-semibold"
               >
                 <span className="font-mono text-xs text-orange-deep">{letters[projectGroups.length]}</span>
                 Références
@@ -60,7 +60,7 @@ export default function ProjectsPage() {
         return (
           <section key={group.id} id={group.id} aria-labelledby={`titre-${group.id}`} className="scroll-mt-24 border-t border-rule">
             <div className="container-site py-14 lg:py-[4.5rem]">
-              <div className="mb-9 flex flex-wrap items-end justify-between gap-x-16 gap-y-4">
+              <div data-reveal className="mb-9 flex flex-wrap items-end justify-between gap-x-16 gap-y-4">
                 <div className="flex flex-col gap-3.5">
                   <p className="marker marker-orange">
                     {letters[index]} — {group.photos.length} photos
@@ -106,7 +106,7 @@ export default function ProjectsPage() {
 
       <section id="references" aria-labelledby="titre-references" className="on-dark scroll-mt-24 border-t-[3px] border-orange bg-ink text-paper">
         <div className="container-site grid gap-x-16 gap-y-8 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:py-20">
-          <div className="flex flex-col gap-3.5">
+          <div data-reveal className="flex flex-col gap-3.5">
             <p className="marker marker-orange">{letters[projectGroups.length]} — Références</p>
             <h2 id="titre-references" className="h-section max-w-[24rem]">
               Attestations de référence
@@ -115,7 +115,7 @@ export default function ProjectsPage() {
           </div>
           <ul className="border-b border-rule-light">
             {referenceLetters.map((letter) => (
-              <li key={letter.client} className="flex flex-col gap-2 border-t border-rule-light py-6">
+              <li key={letter.client} data-reveal className="flex flex-col gap-2 border-t border-rule-light py-6">
                 <p className="marker">Attestation du {letter.date}</p>
                 <h3 className="h-item">
                   {letter.client}
