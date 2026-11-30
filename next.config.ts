@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Images de l'animation d'ouverture : leur dossier est versionné (`v1`), elles ne changent jamais.
+        source: "/sequence/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },

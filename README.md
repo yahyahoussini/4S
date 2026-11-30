@@ -109,4 +109,7 @@ Sur un autre hébergeur, il faut Node.js 22 ou 24 : `npm run build`, puis `npm s
   Le site les légende « Réalisation 4S ».
 - `src/assets/visuels/` : images de synthèse d'un auvent, produites pour ce projet (`tools/visuels/`).
   Le site les légende « Image de synthèse d'illustration — pas une réalisation 4S ».
+- `public/sequence/` : images de l'animation d'ouverture de l'accueil (la descente sous la piste), rendues
+  depuis la même scène. Elles ne se chargent qu'après l'affichage de la page, jamais sans JavaScript, avec
+  « réduire les animations » ou en mode économie de données : l'accueil garde alors son image fixe.
 - `src/fonts/` : Archivo et JetBrains Mono, sous licence SIL Open Font License.

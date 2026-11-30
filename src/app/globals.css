@@ -841,6 +841,78 @@ html[data-js][data-scrolled] .site-header {
   }
 }
 
+/*
+ * --- Accueil : animation 3D au défilement. ---
+ * Sur ordinateur, la scène reste épinglée pendant que la page défile sur une hauteur et quart d'écran ;
+ * sur téléphone et tablette, seule l'image reste collée sous l'en-tête pendant que le texte défile.
+ * `--hero-p` (0 → 1) est publié par `hero-sequence.tsx`. Sans `data-motion`, ou en économie de données
+ * (`data-lite`), rien de tout cela ne s'applique : l'accueil garde son image fixe.
+ */
+.hero-canvas,
+.hero-end {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-end {
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.hero-track[data-sequence="ready"][data-playing] .hero-canvas,
+.hero-track[data-sequence="ready"][data-ended] .hero-end {
+  opacity: 1;
+}
+
+.hero-under {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  html[data-motion]:not([data-lite]) .hero-track {
+    height: 225vh;
+  }
+
+  html[data-motion]:not([data-lite]) .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 0;
+  }
+
+  /* Le titre s'efface dès que la caméra descend ; la légende du sous-sol le remplace en fin de course. */
+  .hero-track[data-sequence="ready"] .hero-copy {
+    opacity: clamp(0, calc(1 - (var(--hero-p, 0) - 0.06) * 7), 1);
+    transform: translateY(calc(var(--hero-p, 0) * -3rem));
+  }
+
+  .hero-track[data-sequence="ready"][data-phase="under"] .hero-copy {
+    visibility: hidden;
+  }
+
+  .hero-track[data-sequence="ready"] .hero-veil {
+    opacity: clamp(0, calc(1 - var(--hero-p, 0) * 2.4), 1);
+  }
+
+  .hero-track[data-sequence="ready"] .hero-under {
+    display: flex;
+    visibility: hidden;
+    opacity: clamp(0, calc((var(--hero-p, 0) - 0.66) * 5), 1);
+    transform: translateY(calc((1 - var(--hero-p, 0)) * 2.5rem));
+  }
+
+  .hero-track[data-sequence="ready"][data-phase="under"] .hero-under {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 63.999rem) {
+  html[data-motion]:not([data-lite]) .hero-media {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 1;
+  }
+}
+
 /* --- 7. Volets (moyens matériels) : ouverture progressive, là où le navigateur le permet. --- */
 @supports (interpolate-size: allow-keywords) {
   @media (prefers-reduced-motion: no-preference) {

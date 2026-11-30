@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import heroTall from "@/assets/visuels/auvent-mobile.jpg";
 import heroWide from "@/assets/visuels/auvent-large.jpg";
+import { HeroSequence } from "@/components/hero-sequence";
 import { ArrowRight } from "@/components/icons";
 import { Typo } from "@/components/typo";
 import { Figure, RequestBand } from "@/components/ui";
@@ -22,59 +23,99 @@ export const metadata: Metadata = pageMetadata({
 
 const heroAlt = "Auvent de station-service : toiture à bandeau, quatre poteaux et charpente métallique apparente.";
 
+/** Séquences d'images de l'animation d'ouverture, rendues par `tools/visuels/sequence.js`. */
+const heroSequences = {
+  wide: { path: "/sequence/v1/wide", count: 40, width: 1600, height: 722 },
+  tall: { path: "/sequence/v1/tall", count: 32, width: 780, height: 676 },
+};
+
+/** Cadre de l'image d'ouverture : l'image fixe, le <canvas> de l'animation et l'image finale le partagent. */
+const heroFrame =
+  "w-full object-cover object-[center_35%] sm:object-[center_17%] lg:absolute lg:bottom-0 lg:left-0 lg:h-auto lg:max-h-none";
+
 function Hero() {
   const wide = getImageProps({ src: heroWide, alt: heroAlt, sizes: "100vw" });
   const tall = getImageProps({ src: heroTall, alt: heroAlt, sizes: "100vw" });
 
   return (
-    <section
-      aria-labelledby="titre-accueil"
-      className="relative isolate lg:-mt-[var(--header-h)] lg:flex lg:min-h-[max(43.75rem,36vw)] lg:flex-col lg:pt-[var(--header-h)]"
-    >
-      {/*
-        Sur ordinateur, l'image garde ses proportions, calée en bas sur toute la largeur : l'auvent occupe
-        toujours la moitié droite et le titre garde la moitié gauche. Le ciel de l'image est prolongé au-dessus.
-        Sur téléphone et tablette, le cadrage suit la largeur de l'écran pour montrer l'auvent entier, de la
-        toiture au pied des distributeurs, sans dépasser les deux tiers de la hauteur de l'écran.
-      */}
-      <div className="relative overflow-hidden bg-[#ced2d3] lg:absolute lg:inset-0 lg:-z-10">
-        <picture className="block">
-          <source media="(min-width: 1024px)" srcSet={wide.props.srcSet} sizes="100vw" width={heroWide.width} height={heroWide.height} />
-          <img
-            {...tall.props}
-            alt={heroAlt}
-            // Image principale de la page : chargée tout de suite, en priorité (une seule des deux sources est téléchargée).
-            loading="eager"
-            fetchPriority="high"
-            className="enter-image block aspect-[4/3] max-h-[62svh] w-full object-cover object-[center_35%] sm:aspect-[3/2] sm:object-[center_17%] lg:absolute lg:bottom-0 lg:left-0 lg:aspect-auto lg:h-auto lg:max-h-none"
+    // La section porte le défilement de l'animation ; `hero-stage` est la scène qui reste épinglée (voir `globals.css`).
+    <section id="ouverture" aria-labelledby="titre-accueil" className="hero-track relative isolate lg:-mt-[var(--header-h)]">
+      <div
+        data-hero-sticky
+        className="hero-stage lg:relative lg:flex lg:min-h-[max(43.75rem,36vw)] lg:flex-col lg:pt-[var(--header-h)]"
+      >
+        {/*
+          Sur ordinateur, l'image garde ses proportions, calée en bas sur toute la largeur : l'auvent occupe
+          toujours la moitié droite et le titre garde la moitié gauche. Le ciel de l'image est prolongé au-dessus.
+          Sur téléphone et tablette, le cadrage suit la largeur de l'écran pour montrer l'auvent entier, de la
+          toiture au pied des distributeurs, sans dépasser les deux tiers de la hauteur de l'écran.
+          Au défilement, l'animation descend sous la piste : même image au départ, sous-sol à l'arrivée.
+        */}
+        <div data-hero-sticky className="hero-media relative overflow-hidden bg-[#ced2d3] lg:absolute lg:inset-0 lg:-z-10">
+          <picture className="block">
+            <source media="(min-width: 1024px)" srcSet={wide.props.srcSet} sizes="100vw" width={heroWide.width} height={heroWide.height} />
+            <img
+              {...tall.props}
+              alt={heroAlt}
+              // Image principale de la page : chargée tout de suite, en priorité (une seule des deux sources est téléchargée).
+              loading="eager"
+              fetchPriority="high"
+              className={`enter-image block aspect-[4/3] max-h-[62svh] sm:aspect-[3/2] lg:aspect-auto ${heroFrame}`}
+            />
+          </picture>
+          <HeroSequence
+            wide={heroSequences.wide}
+            tall={heroSequences.tall}
+            trackId="ouverture"
+            className={`absolute inset-0 h-full lg:inset-auto ${heroFrame}`}
           />
-        </picture>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(244_241_234/0.9)_0%,rgb(244_241_234/0.55)_34%,rgb(244_241_234/0)_54%)] lg:block"
-        />
-        <p className="caption absolute bottom-2.5 left-3 bg-paper/90 px-2 py-1 lg:bottom-4 lg:left-auto lg:right-10">
-          Image de synthèse d&apos;illustration<span className="hidden sm:inline"> — pas une réalisation 4S</span>
-        </p>
-      </div>
-
-      <div className="container-site py-8 lg:flex lg:grow lg:items-center lg:pb-20 lg:pt-10">
-        <div className="flex max-w-[34rem] flex-col gap-5 lg:max-w-[min(34rem,42vw)] lg:gap-6">
-          <p className="enter marker marker-point">Casablanca · Maroc</p>
-          {/* Sous 360 px de large, un corps un peu plus petit garde « aménagement de » sur une même ligne. */}
-          <h1 id="titre-accueil" style={{ "--i": 1 } as React.CSSProperties} className="enter h-display max-[359px]:text-[1.875rem] lg:text-[clamp(2.5rem,0.6rem+3.2vw,3.375rem)]">
-            <Typo>Construction et aménagement de stations-service au Maroc</Typo>
-          </h1>
-          <p className="enter lead max-w-[30rem]" style={{ "--i": 2 } as React.CSSProperties}>
-            De l&apos;étude aux travaux, 4S prend en charge votre station clés en main ou un lot technique précis.
+          <div
+            aria-hidden="true"
+            className="hero-veil absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(244_241_234/0.9)_0%,rgb(244_241_234/0.55)_34%,rgb(244_241_234/0)_54%)] lg:block"
+          />
+          <p className="caption absolute bottom-2.5 left-3 bg-paper/90 px-2 py-1 lg:bottom-4 lg:left-auto lg:right-10">
+            Image de synthèse d&apos;illustration<span className="hidden sm:inline"> — pas une réalisation 4S</span>
           </p>
-          <div className="enter mt-1 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--i": 3 } as React.CSSProperties}>
-            <Link href={routes.studyRequest()} className="btn btn-primary">
-              {primaryAction}
-              <ArrowRight />
-            </Link>
-            <Link href={routes.expertises} className="btn btn-secondary lg:bg-paper/70">
+        </div>
+
+        <div className="hero-copy container-site py-8 lg:flex lg:grow lg:items-center lg:pb-20 lg:pt-10">
+          <div className="flex max-w-[34rem] flex-col gap-5 lg:max-w-[min(34rem,42vw)] lg:gap-6">
+            <p className="enter marker marker-point">Casablanca · Maroc</p>
+            {/* Sous 360 px de large, un corps un peu plus petit garde « aménagement de » sur une même ligne. */}
+            <h1
+              id="titre-accueil"
+              style={{ "--i": 1 } as React.CSSProperties}
+              className="enter h-display max-[359px]:text-[1.875rem] lg:text-[clamp(2.5rem,0.6rem+3.2vw,3.375rem)]"
+            >
+              <Typo>Construction et aménagement de stations-service au Maroc</Typo>
+            </h1>
+            <p className="enter lead max-w-[30rem]" style={{ "--i": 2 } as React.CSSProperties}>
+              De l&apos;étude aux travaux, 4S prend en charge votre station clés en main ou un lot technique précis.
+            </p>
+            <div className="enter mt-1 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--i": 3 } as React.CSSProperties}>
+              <Link href={routes.studyRequest()} className="btn btn-primary">
+                {primaryAction}
+                <ArrowRight />
+              </Link>
+              <Link href={routes.expertises} className="btn btn-secondary lg:bg-paper/70">
+                Explorer nos métiers
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Légende de la fin de l'animation, sur ordinateur : ce que la descente sous la piste vient de montrer. */}
+        <div className="hero-under container-site pointer-events-none absolute inset-x-0 bottom-[11vh] flex-col">
+          <div className="pointer-events-auto flex max-w-[25rem] flex-col gap-3">
+            <p className="marker marker-point">Sous la piste</p>
+            <p className="text-[1.5rem] font-extrabold leading-[1.15] tracking-[-0.02em]">Ce que l&apos;on ne voit plus une fois la station ouverte</p>
+            <p className="text-graphite">
+              Cuves enterrées dans leur fosse, tuyauteries vers les distributeurs, massifs de fondation de l&apos;auvent&nbsp;: le
+              génie civil et la tuyauterie de 4S.
+            </p>
+            <Link href={routes.expertises} className="link-arrow self-start">
               Explorer nos métiers
+              <ArrowRight />
             </Link>
           </div>
         </div>

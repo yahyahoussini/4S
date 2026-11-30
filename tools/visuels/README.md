@@ -8,6 +8,19 @@ Les images de `src/assets/visuels/` sont des **images de synthèse** produites p
 | `auvent-mobile.jpg` | Ouverture de l'accueil, mobile | `node render.js ../../src/assets/visuels/auvent-mobile.jpg 1560 1352 "view=tall"` |
 | `auvent-charpente.jpg` | Page Charpente métallique | `node render.js ../../src/assets/visuels/auvent-charpente.jpg 2400 1350 "view=under"` |
 
+## Animation d'ouverture de l'accueil
+
+Au défilement, l'accueil joue une séquence d'images rendues depuis la même scène : la caméra recule, descend sous le niveau de la piste et montre la fosse des cuves, les tuyauteries et les massifs de fondation. La première image est identique à l'image fixe ; le terrain est coupé juste en deçà du cadre de départ.
+
+| Fichiers | Usage | Commande |
+| --- | --- | --- |
+| `public/sequence/v1/wide/00.webp` … `39.webp` | Séquence, ordinateur | `node sequence.js ../../public/sequence/v1/wide wide 1600 722 40` |
+| `public/sequence/v1/wide/fin.webp` | Dernière image en haute définition | `node sequence.js --frame ../../public/sequence/v1/wide/fin.webp wide 2880 1300 1` |
+| `public/sequence/v1/tall/00.webp` … `31.webp` | Séquence, téléphone et tablette | `QUALITY=60 node sequence.js ../../public/sequence/v1/tall tall 780 676 32` |
+| `public/sequence/v1/tall/fin.webp` | Dernière image en haute définition | `node sequence.js --frame ../../public/sequence/v1/tall/fin.webp tall 1560 1352 1` |
+
+Le trajet de la caméra se règle dans `scene.html` (`END` : recul, profondeur, inclinaison, focale) ou par paramètres, par exemple `"back=12&y=-2.2"`. Les images sont servies avec un cache d'un an : après un nouveau rendu, changer le nom du dossier (`v2`) et le reporter dans `heroSequences` (`src/app/page.tsx`). Le nombre d'images s'y règle aussi.
+
 `coupe.html` est la coupe de principe « où intervient chaque métier » ; `node shot.js coupe.html coupe.png 1200 640 2` en produit une image. Sur le site, cette coupe est dessinée par `src/components/station-section.tsx`.
 
 `partage.js` compose l'image de partage `public/partage-4s.jpg` (1200 × 630) à partir du logo et de l'image d'ouverture : `node partage.js`.
